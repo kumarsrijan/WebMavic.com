@@ -1,7 +1,8 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import emailjs from "@emailjs/browser";
+import Turnstile from "react-turnstile";
 
 const Form = () => {
   const [data, setData] = useState({
@@ -15,12 +16,20 @@ const Form = () => {
   });
   const [disable, setDisable] = useState(false);
   const [services, setServices] = useState([]);
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const turnstileRef = useRef();
   const router = useRouter();
 
   const contactHandler = async (e) => {
     e.preventDefault();
     if (!data.name || !data.email)
       return setDisable(false), alert("Name or Email Missing");
+    
+    if (!captchaToken) {
+      alert("Please complete the CAPTCHA verification");
+      return;
+    }
+
     setDisable(true);
 
     emailjs
@@ -29,7 +38,8 @@ const Form = () => {
         process.env.NEXT_PUBLIC_TEMPLATE_ID1,
         {
           ...data,
-          services : services.join(", ")
+          services : services.join(", "),
+          captcha_token: captchaToken
         },
         {
           publicKey : process.env.NEXT_PUBLIC_PUBLIC_KEY
@@ -38,12 +48,22 @@ const Form = () => {
       .then(
         (result) => {
           alert("Application sent successfully");
-          if (result.status === 200) router.refresh();
+          if (result.status === 200) {
+            router.refresh();
+            setCaptchaToken(null);
+            if (turnstileRef.current) {
+              turnstileRef.current.reset();
+            }
+          }
           setDisable(false);
         },
         (error) => {
           alert("Something went wrong");
           console.log(error);
+          setCaptchaToken(null);
+          if (turnstileRef.current) {
+            turnstileRef.current.reset();
+          }
           setDisable(false);
         },
       );
@@ -291,6 +311,23 @@ const Form = () => {
                       setData({ ...data, message: e.target.value })
                     }
                   />
+                </div>
+              </div>
+              <div className="col-lg-12 mb-20">
+                <div style={{ display: 'flex', justifyContent: 'center' }}>
+                  {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? (
+                    <Turnstile
+                      ref={turnstileRef}
+                      sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+                      onVerify={(token) => setCaptchaToken(token)}
+                      theme="light"
+                      size="normal"
+                    />
+                  ) : (
+                    <p style={{ color: 'red', fontSize: '12px' }}>
+                      ⚠️ CAPTCHA not configured. Please set NEXT_PUBLIC_TURNSTILE_SITE_KEY in .env.local
+                    </p>
+                  )}
                 </div>
               </div>
               <div className="col-lg-12">

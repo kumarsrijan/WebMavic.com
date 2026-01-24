@@ -23,7 +23,12 @@ export default function RootLayout({
           rel="icon"
           type="image/x-icon"
           href="assets/img/webmavic-icon.png"
-        /> 
+        />
+        <script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+          async
+          defer
+        ></script>
       </head>
         <body>{children}</body>
        
