@@ -5,8 +5,9 @@ import { gsap, useGSAP } from "@/lib/gsap";
 const WORD = "WEBMAVIC";
 
 /**
- * Outlined WEBMAVIC wordmark. On load (desktop) it draws in left→right; afterwards the cursor
- * acts as a spotlight that fills the letters in brand green. Touch / reduced motion: static outline.
+ * Glass WEBMAVIC wordmark: translucent gradient fill, bright edge, soft glow and drifting colour
+ * blobs behind it. On load (desktop) it draws in left→right; the cursor acts as a spotlight that
+ * fills the letters in brand green. Touch / reduced motion: static glass.
  */
 export function WordmarkSpotlight() {
   const root = useRef<HTMLDivElement>(null);
@@ -16,13 +17,9 @@ export function WordmarkSpotlight() {
       const el = root.current!;
       const mm = gsap.matchMedia();
       mm.add("(pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          el.querySelector("[data-outline]"),
-          { clipPath: "inset(0% 100% 0% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut", delay: 0.2 },
-        );
+        gsap.fromTo(el.querySelectorAll("[data-draw]"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut", delay: 0.2 });
         gsap.fromTo(el.querySelector("[data-dot]"), { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(3)", delay: 1.4 });
-        // Smoothly trail the cursor; CSS vars need a px unit for the mask gradient.
+        // Spotlight trails the cursor; CSS vars need a px unit for the mask gradient.
         const setX = gsap.quickSetter(el, "--mx", "px");
         const setY = gsap.quickSetter(el, "--my", "px");
         const pos = { x: -999, y: -999 };
@@ -36,12 +33,13 @@ export function WordmarkSpotlight() {
         gsap.ticker.add(tick);
         const move = (e: PointerEvent) => {
           const r = el.getBoundingClientRect();
-          if (pos.x < -900) {
-            pos.x = e.clientX - r.left;
-            pos.y = e.clientY - r.top;
-          }
-          target.x = e.clientX - r.left;
-          target.y = e.clientY - r.top;
+          // The wordmark may be scaled by the zoom; map the pointer into its unscaled box.
+          const sx = r.width / el.offsetWidth || 1;
+          const sy = r.height / el.offsetHeight || 1;
+          const x = (e.clientX - r.left) / sx;
+          const y = (e.clientY - r.top) / sy;
+          if (pos.x < -900) Object.assign(pos, { x, y });
+          Object.assign(target, { x, y });
         };
         const section = el.closest("section") ?? window;
         section.addEventListener("pointermove", move as EventListener);
@@ -55,21 +53,29 @@ export function WordmarkSpotlight() {
     { scope: root },
   );
 
-  const type = "whitespace-nowrap text-center text-[15.8vw] font-semibold leading-[0.78] tracking-[-0.05em]";
+  const type = "whitespace-nowrap text-center text-[15.8vw] font-semibold leading-[0.82] tracking-[-0.05em]";
   return (
-    <div ref={root} aria-hidden="true" className="relative select-none [--mx:-999px] [--my:-999px]">
-      <p data-outline className={`${type} text-transparent [-webkit-text-stroke:1px_rgb(255_255_255/0.35)]`}>
+    <div ref={root} data-zoom-wordmark aria-hidden="true" className="relative select-none will-change-transform [--mx:-999px] [--my:-999px]">
+      {/* Colour behind the glass, so the letters seem to refract it */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="glass-blob absolute left-[18%] top-[10%] size-[22vw] rounded-full bg-accent/35 blur-[70px]" />
+        <div className="glass-blob glass-blob--slow absolute left-[55%] top-[30%] size-[18vw] rounded-full bg-white/20 blur-[80px]" />
+      </div>
+
+      <p
+        data-draw
+        className={`${type} relative bg-[linear-gradient(180deg,rgb(255_255_255/0.32)_0%,rgb(255_255_255/0.08)_55%,rgb(255_255_255/0.16)_100%)] bg-clip-text text-transparent [-webkit-text-stroke:1.2px_rgb(255_255_255/0.5)] [filter:drop-shadow(0_18px_40px_rgb(6_216_137/0.18))]`}
+      >
         {WORD}
-        <span data-dot className="inline-block text-accent [-webkit-text-stroke:0]">
-          .
-        </span>
+        {/* A real circle (not a "." glyph) so the zoom can aim at its exact centre. */}
+        <span data-dot className="ml-[0.03em] inline-block size-[0.15em] rounded-full bg-accent align-baseline" />
       </p>
-      {/* Spotlight layer: same word, solid green, visible only inside a soft circle around the cursor */}
+      {/* Spotlight: the same word in solid green, visible only in a soft circle around the cursor */}
       <p
         className={`${type} pointer-events-none absolute inset-0 text-accent [mask-image:radial-gradient(circle_190px_at_var(--mx)_var(--my),#000_0%,#000_35%,transparent_72%)]`}
       >
         {WORD}
-        <span className="invisible">.</span>
+        <span className="ml-[0.03em] inline-block size-[0.15em]" />
       </p>
     </div>
   );

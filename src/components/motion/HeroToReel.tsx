@@ -12,16 +12,16 @@ export function HeroToReel() {
     mm.add("(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
       const hero = document.querySelector<HTMLElement>("[data-hero-fade]");
       const reel = document.querySelector<HTMLElement>("[data-reel-grow]");
-      if (!hero || !reel) return;
-
-      gsap.to(hero, {
+      if (hero)
+        gsap.to(hero, {
         scale: 0.86,
         yPercent: -10,
         opacity: 0,
         ease: "none",
         transformOrigin: "50% 100%",
-        scrollTrigger: { trigger: hero.closest("section") ?? hero, start: "top top", end: "bottom top", scrub: true },
-      });
+          scrollTrigger: { trigger: hero.closest("section") ?? hero, start: "top top", end: "bottom top", scrub: true },
+        });
+      if (!reel) return;
 
       const inset = Math.max(window.innerWidth * 0.12, 24);
       gsap.fromTo(

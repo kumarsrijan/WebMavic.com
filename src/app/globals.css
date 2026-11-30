@@ -163,3 +163,16 @@ html.preload .preloader {
 .reel-card {
   clip-path: inset(0 var(--gutter) round var(--radius-media));
 }
+
+/* Glass wordmark: colour blobs drift slowly behind the letters. */
+@keyframes glass-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vw, -2vw) scale(1.15); }
+}
+.glass-blob {
+  animation: glass-drift 14s ease-in-out infinite;
+}
+.glass-blob--slow {
+  animation-duration: 20s;
+  animation-direction: reverse;
+}
