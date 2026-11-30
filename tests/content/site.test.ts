@@ -27,12 +27,12 @@ describe("site content", () => {
     }
   });
 
-  it("has six capabilities covering BUILD, BRAND and GROW", () => {
-    expect(capabilities).toHaveLength(6);
+  it("has five solutions (no marketing) covering BRAND, BUILD and GROW, ending with AI", () => {
+    expect(capabilities.map((c) => c.id)).toEqual(["brand", "products", "websites", "experience", "ai"]);
     expect(new Set(capabilities.map((c) => c.group))).toEqual(new Set(["BUILD", "BRAND", "GROW"]));
-    expect(capabilities.map((c) => c.id)).toEqual([
-      "web-design", "web-development", "app-development", "graphic-design", "copywriting", "seo",
-    ]);
+    expect(capabilities.map((c) => c.n)).toEqual(["01", "02", "03", "04", "05"]);
+    expect(capabilities.at(-1)!.title).toBe("Working with AI");
+    expect(capabilities.some((c) => /marketing|copywriting|seo/i.test(c.title))).toBe(false);
   });
 
   it("has four phases numbered 01 to 04", () => {

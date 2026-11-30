@@ -10,12 +10,12 @@ import ContactPage from "@/app/contact/page";
 import { faqs } from "@/content/site";
 
 const EXPECTED = [
-  ["/web-design", "/services#web-design"],
-  ["/web-development", "/services#web-development"],
-  ["/app-development", "/services#app-development"],
-  ["/graphic-design", "/services#graphic-design"],
-  ["/copywriting", "/services#copywriting"],
-  ["/seo", "/services#seo"],
+  ["/web-design", "/services#websites"],
+  ["/web-development", "/services#websites"],
+  ["/app-development", "/services#products"],
+  ["/graphic-design", "/services#brand"],
+  ["/copywriting", "/services"],
+  ["/seo", "/services"],
   ["/team", "/about#team"],
   ["/faq", "/contact#faq"],
 ];
@@ -30,10 +30,10 @@ describe("legacy redirects", () => {
 });
 
 describe("pages", () => {
-  it("services has one h1 and all six capability anchors", () => {
+  it("services has one h1 and every capability anchor", () => {
     const { container } = render(<ServicesPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    for (const id of ["web-design", "web-development", "app-development", "graphic-design", "copywriting", "seo"]) {
+    for (const id of ["brand", "products", "websites", "experience", "ai"]) {
       expect(container.querySelector(`#${id}`)).not.toBeNull();
     }
   });

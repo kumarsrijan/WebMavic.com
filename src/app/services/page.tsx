@@ -7,13 +7,13 @@ import { FinalCta } from "@/components/sections/FinalCta";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Web design, web development, app development, brand and graphic design, copywriting and SEO — by engineers.",
+  description: "Brand strategy and design, products and platforms, websites and commerce, customer experience and working with AI — by engineers.",
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader eyebrow="Services / 01–06" title="Services." lead="Build, brand and grow — six capabilities, one team." />
+      <PageHeader eyebrow="Services / 01–05" title="Services." lead="Brand, build and grow — five capabilities, one team." />
       <Capabilities variant="full" />
       <section aria-labelledby="partner-title" className="theme-dark py-[clamp(96px,12vw,180px)]">
         <div className="container-x">

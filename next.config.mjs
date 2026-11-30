@@ -1,11 +1,11 @@
 /** Old site routes → new homes, so existing links and search rankings survive. */
 const legacy = [
-  ["/web-design", "/services#web-design"],
-  ["/web-development", "/services#web-development"],
-  ["/app-development", "/services#app-development"],
-  ["/graphic-design", "/services#graphic-design"],
-  ["/copywriting", "/services#copywriting"],
-  ["/seo", "/services#seo"],
+  ["/web-design", "/services#websites"],
+  ["/web-development", "/services#websites"],
+  ["/app-development", "/services#products"],
+  ["/graphic-design", "/services#brand"],
+  ["/copywriting", "/services"],
+  ["/seo", "/services"],
   ["/team", "/about#team"],
   ["/faq", "/contact#faq"],
 ];

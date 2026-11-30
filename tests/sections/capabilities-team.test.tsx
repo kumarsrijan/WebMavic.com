@@ -7,7 +7,7 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { capabilities, team, testimonials } from "@/content/site";
 
 describe("Capabilities", () => {
-  it("renders six rows anchored by capability id, grouped BUILD / BRAND / GROW", () => {
+  it("renders one row per capability, anchored by id, grouped BUILD / BRAND / GROW", () => {
     const { container } = render(<Capabilities />);
     for (const c of capabilities) expect(container.querySelector(`#${c.id}`)).not.toBeNull();
     for (const g of ["BUILD", "BRAND", "GROW"]) expect(screen.getByText(g)).toBeInTheDocument();
@@ -15,7 +15,7 @@ describe("Capabilities", () => {
 
   it("toggles a row open and closed from the keyboard", async () => {
     render(<Capabilities />);
-    const btn = screen.getByRole("button", { name: /web design/i });
+    const btn = screen.getByRole("button", { name: /brand strategy/i });
     expect(btn).toHaveAttribute("aria-expanded", "false");
     btn.focus();
     await userEvent.keyboard("{Enter}");

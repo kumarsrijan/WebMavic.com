@@ -41,7 +41,7 @@ export function Capabilities({ variant = "home" }: { variant?: "home" | "full" }
 
   return (
     <section aria-labelledby="capabilities-title" className="container-x py-[clamp(96px,12vw,180px)]">
-      {!full && <SectionHeading eyebrow="Capabilities / 01–06" title="Solutions." id="capabilities-title" className="mb-16" />}
+      {!full && <SectionHeading eyebrow="Capabilities / 01–05" title="Solutions." id="capabilities-title" className="mb-16" />}
       {full && (
         <h2 id="capabilities-title" className="sr-only">
           Capabilities
