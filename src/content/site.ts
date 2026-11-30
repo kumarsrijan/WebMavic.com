@@ -122,8 +122,8 @@ export const projects: Project[] = [
     categories: ["Product"],
     tags: ["Product", "ERP"],
     summary: "Our university and college ERP. Attendance, fees, exams, hostel, transport and more — one login for the whole campus.",
-    desktopImage: "/placeholder/edmavic-dashboard-cropped.png",
-    mobileImage: "/placeholder/edmavic-mobile.svg",
+    desktopImage: "/images/edmavic-dashboard.png",
+    mobileImage: "/images/edmavic-mobile.png",
     body: [
       {
         heading: "The problem.",
@@ -192,7 +192,7 @@ export const products: Product[] = [
       "Courses", "Calendar", "Academics", "Attendance", "Admissions", "Examination", "Payments",
       "Hostel", "Transport", "Library", "Clubs", "Placements", "Folders", "Helpdesk",
     ],
-    screenshot: "/placeholder/edmavic-dashboard-cropped.png",
+    screenshot: "/images/edmavic-dashboard.png",
     screenshotAlt: "EdMavic student dashboard with notices, today's class schedule, attendance and digital student ID",
   },
   {
