@@ -21,3 +21,16 @@ describe("Hero", () => {
     expect(screen.getByText("Built by BIT Mesra engineers")).toBeInTheDocument();
   });
 });
+
+describe("Hero wordmark", () => {
+  it("leads with a solid, decorative WEBMAVIC wordmark above the headline", () => {
+    const { container } = render(<Hero />);
+    const mark = container.querySelector("[data-wordmark]")!;
+    expect(mark).not.toBeNull();
+    expect(mark.getAttribute("aria-hidden")).toBe("true");
+    expect(mark.textContent).toContain("WEBMAVIC");
+    expect(mark.className).not.toMatch(/text-white\/\[0\.0/);
+    const h1 = container.querySelector("h1")!;
+    expect(mark.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});

@@ -45,7 +45,7 @@ export const nav: NavItem[] = [
 ];
 
 export const hero = {
-  eyebrow: "WEBMAVIC — BY BIT MESRA ENGINEERS",
+  eyebrow: "ENGINEERING STUDIO — BY BIT MESRA ENGINEERS",
   title: "Engineered for growth.",
   subhead: "Websites, apps and software for ambitious businesses — designed, built and shipped by engineers.",
   primary: { label: "See our work", href: "/#work" } satisfies Cta,
