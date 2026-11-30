@@ -17,7 +17,12 @@ export function SectionHeading({
 }) {
   return (
     <div className={className}>
-      {eyebrow && <SystemLabel className="mb-6 block">{eyebrow}</SystemLabel>}
+      {eyebrow && (
+        <SystemLabel className="mb-6 flex items-center gap-2">
+          <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+          {eyebrow}
+        </SystemLabel>
+      )}
       <SplitReveal as="h2" id={id} className={size === "lg" ? "display" : "display-sm"}>
         {title}
       </SplitReveal>

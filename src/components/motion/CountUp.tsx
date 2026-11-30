@@ -19,7 +19,7 @@ export function CountUp({ value, suffix = "", className }: { value: number; suff
         ease: "power2.out",
         scrollTrigger: { trigger: el, start: "top 90%", once: true },
         onUpdate: () => {
-          el.textContent = `${Math.round(counter.v)}${suffix}`;
+          el.textContent = String(Math.round(counter.v));
         },
       });
     },
@@ -27,9 +27,9 @@ export function CountUp({ value, suffix = "", className }: { value: number; suff
   );
 
   return (
-    <span ref={ref} className={className}>
-      {value}
-      {suffix}
+    <span className={className}>
+      <span ref={ref}>{value}</span>
+      {suffix && <span className="text-accent-strong">{suffix}</span>}
     </span>
   );
 }

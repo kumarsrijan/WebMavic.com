@@ -33,7 +33,7 @@ export function WorkCard({ project, size = "lg" }: { project: Project; size?: "l
       <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h3 className="text-[clamp(24px,2.4vw,36px)] font-semibold tracking-[-0.03em]">{project.name}</h3>
         {project.result ? (
-          <p data-result className="text-muted">
+          <p data-result className="font-medium text-accent-strong">
             {project.result}
           </p>
         ) : (

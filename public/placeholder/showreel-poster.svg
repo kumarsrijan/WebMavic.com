@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-<rect width="1920" height="1080" fill="#E6E2D9"/>
-<path d="M0 0L1920 1080M1920 0L0 1080" stroke="#0E0E0E" stroke-opacity=".08" stroke-width="2"/>
-<text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="48" fill="#8A8A85" letter-spacing="1">PLACEHOLDER — SHOWREEL POSTER — REPLACE WITH A FRAME FROM THE REEL</text>
+<rect width="1920" height="1080" fill="#CFCAC0"/>
+<path d="M0 0L1920 1080M1920 0L0 1080" stroke="#0E0E0E" stroke-opacity=".12" stroke-width="2"/>
+<rect x="64" y="64" width="1792" height="952" fill="none" stroke="#0E0E0E" stroke-opacity=".35" stroke-width="2" stroke-dasharray="10 8" rx="10"/>
+<rect x="128" y="128" width="432.0" height="96.0" rx="16.0" fill="#06D889"/>
+<text x="344.0" y="192.8" text-anchor="middle" font-family="monospace" font-size="48.0" font-weight="700" fill="#0E0E0E" letter-spacing="1">PLACEHOLDER</text>
+<text x="50%" y="540.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="137.0" font-weight="600" fill="#0E0E0E" letter-spacing="-1">Showreel</text>
+<text x="50%" y="663.3" text-anchor="middle" font-family="monospace" font-size="52.0" fill="#0E0E0E" fill-opacity=".7">REPLACE WITH A FRAME FROM THE REEL</text>
 </svg>

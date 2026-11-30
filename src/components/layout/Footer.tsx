@@ -47,9 +47,9 @@ export function Footer() {
       </div>
       <p
         aria-hidden
-        className="select-none whitespace-nowrap pb-[1.5vw] text-center text-[18.5vw] font-semibold leading-[0.85] tracking-[-0.05em] text-white"
+        className="select-none whitespace-nowrap pb-[1.5vw] text-center text-[17vw] font-semibold leading-[0.85] tracking-[-0.05em] text-white"
       >
-        WEBMAVIC
+        WEBMAVIC<span className="text-accent">.</span>
       </p>
     </footer>
   );

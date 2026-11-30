@@ -75,7 +75,7 @@ export function Capabilities({ variant = "home" }: { variant?: "home" | "full" }
                         <span className="flex-1 text-[clamp(32px,5vw,80px)] font-medium leading-[0.95] tracking-[-0.04em] transition-transform duration-500 group-hover:translate-x-3">
                           {c.title}
                         </span>
-                        <span aria-hidden className={`text-2xl transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>
+                        <span aria-hidden className={`text-2xl text-accent-strong transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>
                           +
                         </span>
                       </button>

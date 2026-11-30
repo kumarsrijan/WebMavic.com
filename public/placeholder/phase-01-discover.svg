@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
-<rect width="1200" height="900" fill="#E6E2D9"/>
-<path d="M0 0L1200 900M1200 0L0 900" stroke="#0E0E0E" stroke-opacity=".08" stroke-width="2"/>
-<text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="30" fill="#8A8A85" letter-spacing="1">PLACEHOLDER — PHASE 01 — DISCOVER VISUAL</text>
+<rect width="1200" height="900" fill="#CFCAC0"/>
+<path d="M0 0L1200 900M1200 0L0 900" stroke="#0E0E0E" stroke-opacity=".12" stroke-width="2"/>
+<rect x="40" y="40" width="1120" height="820" fill="none" stroke="#0E0E0E" stroke-opacity=".35" stroke-width="2" stroke-dasharray="10 8" rx="10"/>
+<rect x="80" y="80" width="342.0" height="76.0" rx="12.0" fill="#06D889"/>
+<text x="251.0" y="131.3" text-anchor="middle" font-family="monospace" font-size="38.0" font-weight="700" fill="#0E0E0E" letter-spacing="1">PLACEHOLDER</text>
+<text x="50%" y="450.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="109" font-weight="600" fill="#0E0E0E" letter-spacing="-1">Phase 01</text>
+<text x="50%" y="548.1" text-anchor="middle" font-family="monospace" font-size="41.0" fill="#0E0E0E" fill-opacity=".7">DISCOVER VISUAL</text>
 </svg>

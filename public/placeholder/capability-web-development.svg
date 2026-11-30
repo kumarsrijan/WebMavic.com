@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-<rect width="800" height="600" fill="#E6E2D9"/>
-<path d="M0 0L800 600M800 0L0 600" stroke="#0E0E0E" stroke-opacity=".08" stroke-width="2"/>
-<text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="20" fill="#8A8A85" letter-spacing="1">PLACEHOLDER — WEB DEVELOPMENT PREVIEW</text>
+<rect width="800" height="600" fill="#CFCAC0"/>
+<path d="M0 0L800 600M800 0L0 600" stroke="#0E0E0E" stroke-opacity=".12" stroke-width="2"/>
+<rect x="26" y="26" width="748" height="548" fill="none" stroke="#0E0E0E" stroke-opacity=".35" stroke-width="2" stroke-dasharray="10 8" rx="10"/>
+<rect x="52" y="52" width="225.0" height="50.0" rx="8.0" fill="#06D889"/>
+<text x="164.5" y="85.75" text-anchor="middle" font-family="monospace" font-size="25.0" font-weight="700" fill="#0E0E0E" letter-spacing="1">PLACEHOLDER</text>
+<text x="50%" y="300.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="600" fill="#0E0E0E" letter-spacing="-1">Web Development</text>
+<text x="50%" y="364.8" text-anchor="middle" font-family="monospace" font-size="27.0" fill="#0E0E0E" fill-opacity=".7">SERVICE PREVIEW</text>
 </svg>
