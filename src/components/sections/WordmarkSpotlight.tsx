@@ -58,13 +58,13 @@ export function WordmarkSpotlight() {
     <div ref={root} data-zoom-wordmark aria-hidden="true" className="relative select-none will-change-transform [--mx:-999px] [--my:-999px]">
       {/* Colour behind the glass, so the letters seem to refract it */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="glass-blob absolute left-[18%] top-[10%] size-[22vw] rounded-full bg-accent/35 blur-[70px]" />
+        <div className="glass-blob absolute left-[18%] top-[10%] size-[22vw] rounded-full bg-white/10 blur-[80px]" />
         <div className="glass-blob glass-blob--slow absolute left-[55%] top-[30%] size-[18vw] rounded-full bg-white/20 blur-[80px]" />
       </div>
 
       <p
         data-draw
-        className={`${type} relative bg-[linear-gradient(180deg,rgb(255_255_255/0.32)_0%,rgb(255_255_255/0.08)_55%,rgb(255_255_255/0.16)_100%)] bg-clip-text text-transparent [-webkit-text-stroke:1.2px_rgb(255_255_255/0.5)] [filter:drop-shadow(0_18px_40px_rgb(6_216_137/0.18))]`}
+        className={`${type} glass-text relative`}
       >
         {WORD}
         {/* A real circle (not a "." glyph) so the zoom can aim at its exact centre. */}

@@ -65,7 +65,7 @@ export function HeroSpotlight() {
           </div>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-12 pb-[3vw]">
           <WordmarkSpotlight />
         </div>
       </section>
