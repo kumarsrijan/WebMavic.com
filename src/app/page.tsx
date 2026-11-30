@@ -6,6 +6,9 @@ import { SelectedWork } from "@/components/sections/SelectedWork";
 import { Products } from "@/components/sections/Products";
 import { Stats } from "@/components/sections/Stats";
 import { Phases } from "@/components/sections/Phases";
+import { Capabilities } from "@/components/sections/Capabilities";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { Team } from "@/components/sections/Team";
 
 export default function HomePage() {
   return (
@@ -18,6 +21,9 @@ export default function HomePage() {
       <Products />
       <Stats />
       <Phases />
+      <Capabilities />
+      <Testimonials />
+      <Team />
     </>
   );
 }
