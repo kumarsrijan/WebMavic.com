@@ -46,7 +46,8 @@ export function Header() {
       const behind = document
         .elementsFromPoint(window.innerWidth / 2, 40)
         .find((el) => !headerRef.current?.contains(el));
-      setOverDark(Boolean(behind?.closest(".theme-dark")));
+      // An explicit light layer (e.g. the landing cut-out) wins over a dark section underneath.
+      setOverDark(Boolean(behind?.closest(".theme-dark")) && !behind?.closest("[data-tone=light]"));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check);

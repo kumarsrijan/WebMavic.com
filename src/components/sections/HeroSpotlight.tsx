@@ -4,10 +4,9 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { SystemLabel } from "@/components/ui/SystemLabel";
 import { Clock } from "@/components/ui/Clock";
-import { WordmarkSpotlight } from "./WordmarkSpotlight";
-import { ZoomThrough } from "@/components/motion/ZoomThrough";
+import { WordmarkReveal } from "@/components/motion/WordmarkReveal";
 
-/** SPIKE: one lead (the headline), outlined WEBMAVIC signature across the bottom with a cursor spotlight. */
+/** SPIKE: hero revealed by zooming through a WEBMAVIC cut-out (desktop); plain hero elsewhere. */
 export function HeroSpotlight() {
   return (
     // Wrapper div: GSAP's pin wraps the section in a spacer; keeping that inside a node with no
@@ -17,15 +16,15 @@ export function HeroSpotlight() {
         aria-labelledby="hero-title"
         className="theme-dark relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-28"
       >
-        <ZoomThrough />
-        <div data-zoom-fade className="container-x flex justify-between">
+        <WordmarkReveal />
+        <div data-reveal className="container-x flex justify-between">
           <SystemLabel className="text-white/60">{site.system}</SystemLabel>
           <SystemLabel className="hidden text-white/60 sm:inline">
             {site.coords} · <Clock />
           </SystemLabel>
         </div>
 
-        <div data-zoom-fade className="container-x relative z-10 my-auto pt-10">
+        <div data-reveal className="container-x relative z-10 my-auto pb-16 pt-10">
           <SystemLabel className="mb-6 flex items-center gap-2 text-white/80">
             <span aria-hidden className="size-1.5 rounded-full bg-accent" />
             {hero.eyebrow}
@@ -63,10 +62,6 @@ export function HeroSpotlight() {
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="mt-12 pb-[3vw]">
-          <WordmarkSpotlight />
         </div>
       </section>
     </div>
