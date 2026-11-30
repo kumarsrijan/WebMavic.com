@@ -129,3 +129,8 @@ html.has-cursor,
 html.has-cursor * {
   cursor: none !important;
 }
+
+/* Preloader: only visible when the head script set html.preload */
+html.preload .preloader {
+  display: flex;
+}

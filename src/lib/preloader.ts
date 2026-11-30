@@ -16,3 +16,6 @@ export function markPreloaderSeen(storage: Pick<Storage, "setItem"> | null): voi
     /* storage blocked — nothing to remember */
   }
 }
+
+/** Inline script for <head>: decides before first paint whether the preloader runs. Mirrors shouldShowPreloader. */
+export const preloaderScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&sessionStorage.getItem('wm:preloaded')===null)document.documentElement.classList.add('preload')}catch(e){}`;

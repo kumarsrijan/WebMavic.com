@@ -1,4 +1,8 @@
 import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach } from "vitest";
+
+afterEach(cleanup);
 
 // jsdom has no matchMedia; GSAP and useMotionPrefs need one. Tests can override with vi.stubGlobal.
 if (!window.matchMedia) {
