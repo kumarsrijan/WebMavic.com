@@ -45,7 +45,7 @@ export function Solutions({ showHeading = true }: { showHeading?: boolean }) {
           return (
             <li
               key={c.id}
-              className={`sticky flex min-h-[min(78svh,720px)] flex-col md:h-[min(80svh,760px)] justify-between overflow-hidden rounded-[var(--radius-media)] p-[clamp(24px,3.5vw,56px)] shadow-[0_-12px_40px_-20px_rgb(0_0_0/0.35)] ${CARD[tone]}`}
+              className={`group sticky flex min-h-[min(78svh,720px)] flex-col md:h-[min(80svh,760px)] justify-between overflow-hidden rounded-[var(--radius-media)] p-[clamp(24px,3.5vw,56px)] shadow-[0_-12px_40px_-20px_rgb(0_0_0/0.35)] ${CARD[tone]}`}
               style={{ top: `calc(88px + ${i * 14}px)` }}
             >
               <div className="flex items-start justify-between gap-6">
@@ -70,10 +70,10 @@ export function Solutions({ showHeading = true }: { showHeading?: boolean }) {
                     ))}
                     <Link
                       href={`/solutions/${c.slug}`}
-                      className={`label ml-2 inline-flex min-h-11 items-center gap-1 font-medium underline-offset-4 hover:underline ${LINK[tone]}`}
+                      className={`label ml-2 inline-flex min-h-11 items-center gap-1 font-medium underline-offset-4 after:absolute after:inset-0 after:rounded-[var(--radius-media)] after:content-[''] group-hover:underline ${LINK[tone]}`}
                     >
                       More <span className="sr-only">on {c.title}</span>
-                      <span aria-hidden>→</span>
+                      <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                     </Link>
                   </div>
                 </div>
