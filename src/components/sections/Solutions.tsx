@@ -2,32 +2,24 @@ import Link from "next/link";
 import { capabilities, solutionsIntro } from "@/content/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Media } from "@/components/ui/Media";
+import { StaggerIn } from "@/components/motion/StaggerIn";
 
-type Tone = "light" | "dark" | "green";
-const TONES: Tone[] = ["light", "dark", "green"];
-
-const CARD: Record<Tone, string> = {
-  light: "border border-line bg-[#EFEBE3]",
-  dark: "theme-dark",
-  green: "bg-accent text-ink [--line:rgb(14_14_14/0.2)]",
-};
-const NUMBER: Record<Tone, string> = { light: "text-accent-strong", dark: "text-accent", green: "text-ink" };
-const BODY: Record<Tone, string> = { light: "text-ink/75", dark: "text-white/70", green: "text-ink/80" };
-const DOT: Record<Tone, string> = { light: "bg-accent", dark: "bg-accent", green: "bg-ink" };
-const LINK: Record<Tone, string> = { light: "text-accent-strong", dark: "text-accent", green: "text-ink" };
-const PILL_HOVER: Record<Tone, string> = {
-  light: "hover:border-accent hover:bg-accent",
-  dark: "hover:border-accent hover:bg-accent hover:text-ink",
-  green: "hover:bg-ink hover:text-accent",
-};
+// Bento placement on a 12-column grid: three tiles on top, two below; the last (Working with AI) is the big green tile.
+const SPAN = ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-5", "md:col-span-2 lg:col-span-7"];
+const TONE = ["bg-[#EFEBE3]", "theme-dark", "bg-[#EFEBE3]", "theme-dark", "bg-accent text-ink"];
+const LINE = ["bg-accent", "bg-accent", "bg-accent", "bg-accent", "bg-ink"];
 
 /**
- * Homepage solutions: full-width cards that stack over each other while scrolling.
- * Pure CSS sticky positioning — no JS, works on touch and with reduced motion.
+ * Solutions as a bento grid. Each tile is one link to its solution page.
+ * Hover: the tile lifts, the image zooms, a line draws under the title and the tagline slides up.
+ * Tiles rise in one by one on scroll; on touch the tagline is always visible.
  */
 export function Solutions({ showHeading = true }: { showHeading?: boolean }) {
   return (
-    <section aria-labelledby="solutions-title" className={`container-x ${showHeading ? "py-[clamp(96px,12vw,180px)]" : "pb-[clamp(72px,9vw,140px)]"}`}>
+    <section
+      aria-labelledby="solutions-title"
+      className={`container-x ${showHeading ? "py-[clamp(96px,12vw,180px)]" : "pb-[clamp(72px,9vw,140px)]"}`}
+    >
       {showHeading ? (
         <div className="mb-16 grid-12 items-end gap-y-6">
           <SectionHeading eyebrow="Capabilities / 01–05" title="Solutions." id="solutions-title" className="col-span-12 md:col-span-7" />
@@ -39,55 +31,51 @@ export function Solutions({ showHeading = true }: { showHeading?: boolean }) {
         </h2>
       )}
 
-      <ol className="flex flex-col gap-6">
-        {capabilities.map((c, i) => {
-          const tone = TONES[i % TONES.length];
-          return (
-            <li
-              key={c.id}
-              className={`group sticky flex min-h-[min(78svh,720px)] flex-col md:h-[min(80svh,760px)] justify-between overflow-hidden rounded-[var(--radius-media)] p-[clamp(24px,3.5vw,56px)] shadow-[0_-12px_40px_-20px_rgb(0_0_0/0.35)] ${CARD[tone]}`}
-              style={{ top: `calc(88px + ${i * 14}px)` }}
+      <StaggerIn as="ul" className="grid grid-cols-1 gap-[var(--gutter)] md:grid-cols-2 lg:grid-cols-12" y={50}>
+        {capabilities.map((c, i) => (
+          <li key={c.slug} className={SPAN[i]}>
+            <Link
+              href={`/solutions/${c.slug}`}
+              className={`group relative flex h-full min-h-[400px] flex-col justify-between overflow-hidden rounded-[var(--radius-media)] p-7 transition-[translate,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] focus-visible:-translate-y-2 ${TONE[i]}`}
             >
-              <div className="flex items-start justify-between gap-6">
-                <span className={`text-[clamp(48px,6vw,96px)] font-medium leading-none tracking-[-0.04em] ${NUMBER[tone]}`}>{c.n}</span>
-                <span className="label inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5">
-                  <span aria-hidden className={`size-1.5 rounded-full ${DOT[tone]}`} />
-                  {c.group}
+              <div className="flex items-start justify-between gap-4">
+                <span className="label inline-flex items-center gap-2">
+                  <span className="text-[clamp(28px,2.4vw,40px)] font-medium normal-case tracking-[-0.04em]">{c.n}</span>
+                  <span className="opacity-70">/ {c.group}</span>
+                </span>
+                <span aria-hidden className="text-2xl transition-transform duration-500 group-hover:-rotate-45 group-focus-visible:-rotate-45">
+                  →
                 </span>
               </div>
 
-              <h3 className="mt-6 max-w-[12ch] text-[clamp(44px,min(7.5vw,10svh),132px)] font-medium leading-[0.92] tracking-[-0.045em]">{c.title}.</h3>
+              <div className="relative my-6 aspect-[16/9] overflow-hidden rounded-[10px]">
+                <Media
+                  src={c.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 group-focus-visible:scale-110"
+                />
+              </div>
 
-              <div className="mt-6 grid-12 items-end gap-y-8">
-                <div className="col-span-12 md:col-span-7">
-                  <p className="text-[clamp(22px,2.4vw,36px)] font-medium leading-tight tracking-[-0.03em]">{c.tagline}</p>
-                  <p className={`mt-4 max-w-[48ch] ${BODY[tone]}`}>{c.text}</p>
-                  <div className="mt-6 flex flex-wrap items-center gap-2">
-                    {c.includes.map((x) => (
-                      <span key={x} className={`label rounded-full border border-line px-3 py-1.5 transition-colors ${PILL_HOVER[tone]}`}>
-                        {x}
-                      </span>
-                    ))}
-                    <Link
-                      href={`/solutions/${c.slug}`}
-                      className={`label ml-2 inline-flex min-h-11 items-center gap-1 font-medium underline-offset-4 after:absolute after:inset-0 after:rounded-[var(--radius-media)] after:content-[''] group-hover:underline ${LINK[tone]}`}
-                    >
-                      More <span className="sr-only">on {c.title}</span>
-                      <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                    </Link>
-                  </div>
-                </div>
-                <div className="relative col-span-12 hidden aspect-[4/3] overflow-hidden rounded-[10px] md:col-span-4 md:col-start-9 md:block">
-                  <Media src={c.image} alt="" fill sizes="30vw" className="object-cover" />
+              <div>
+                <h3 className="relative inline-block text-[clamp(28px,2.6vw,44px)] font-medium leading-[1] tracking-[-0.04em]">
+                  {c.title}.
+                  <span
+                    aria-hidden
+                    className={`absolute -bottom-2 left-0 h-[3px] w-full origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100 ${LINE[i]}`}
+                  />
+                </h3>
+                <div className="overflow-hidden">
+                  <p className="mt-4 opacity-80 transition-all duration-500 pointer-fine:translate-y-full pointer-fine:opacity-0 group-hover:translate-y-0 group-hover:opacity-80 group-focus-visible:translate-y-0 group-focus-visible:opacity-80">
+                    {c.tagline}
+                  </p>
                 </div>
               </div>
-            </li>
-          );
-        })}
-        {/* Spacer inside the list: sticky cards only stay stuck within the list's content,
-            so this room lets the last card settle on the stack before the stack scrolls away. */}
-        <li aria-hidden className="h-[40svh] list-none" />
-      </ol>
+            </Link>
+          </li>
+        ))}
+      </StaggerIn>
     </section>
   );
 }

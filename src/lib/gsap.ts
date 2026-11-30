@@ -20,10 +20,12 @@ export function useIdleGSAP(setup: () => void, opts: { scope: React.RefObject<El
   useEffect(() => {
     const run = contextSafe(setup);
     const el = scope.current;
-    if (!idle || !el || typeof IntersectionObserver === "undefined") {
+    if (!idle) {
       run();
       return;
     }
+    // No IntersectionObserver (very old browsers, test DOMs): skip the reveal and leave content visible.
+    if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
