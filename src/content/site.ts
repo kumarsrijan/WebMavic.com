@@ -121,7 +121,7 @@ export const projects: Project[] = [
     kind: "product",
     categories: ["Product"],
     tags: ["Product", "ERP"],
-    summary: "Our school and college ERP. Attendance, fees, exams, hostel, transport and more — one login for the whole campus.",
+    summary: "Our university and college ERP. Attendance, fees, exams, hostel, transport and more — one login for the whole campus.",
     desktopImage: "/placeholder/edmavic-dashboard-cropped.png",
     mobileImage: "/placeholder/edmavic-mobile.svg",
     body: [
@@ -171,22 +171,23 @@ export const products: Product[] = [
   {
     slug: "edmavic",
     name: "EdMavic",
-    category: "School & college ERP",
+    category: "University & college ERP",
     oneLiner: "The whole campus. One login.",
     description:
-      "EdMavic runs academics, attendance, fees, exams and campus life for schools and colleges — built and supported by our own engineers.",
+      "EdMavic is a multi-tenant ERP that runs academics, attendance, fees, exams and campus life for universities and colleges — built and supported by our own engineers.",
     features: [
       { title: "Attendance", text: "Class-wise attendance with a live percentage for every student." },
       { title: "Fees & payments", text: "Fee collection and payment records without the ledger." },
       { title: "Exams & results", text: "Schedules, notices and results in one place." },
       { title: "Campus life", text: "Hostel, transport, library and clubs, managed in the same system." },
-      { title: "Parent app", text: "Parents see attendance, fees and notices without calling the office." },
+      { title: "Role-based access", text: "Students, faculty, registrar, finance, library, exams and placements each see exactly what they need." },
     ],
     steps: [
       { title: "Set up your institute", text: "We configure courses, sessions and roles with your team." },
       { title: "Bring your data", text: "We import students, staff and fee structures." },
       { title: "Go live", text: "Everyone signs in with their institute ID. We stay on for support." },
     ],
+    roles: ["Student", "Faculty", "Registrar", "Finance Officer", "Librarian", "Exam Controller", "Placement Officer", "Admin"],
     modules: [
       "Courses", "Calendar", "Academics", "Attendance", "Admissions", "Examination", "Payments",
       "Hostel", "Transport", "Library", "Clubs", "Placements", "Folders", "Helpdesk",
