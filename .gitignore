@@ -28,3 +28,4 @@ yarn-error.log*
 bun.lock
 pnpm-lock.yaml
 .vercel
+.playwright-mcp/
