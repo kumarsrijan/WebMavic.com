@@ -7,7 +7,7 @@ import { SelectedWork } from "@/components/sections/SelectedWork";
 import { Products } from "@/components/sections/Products";
 import { Stats } from "@/components/sections/Stats";
 import { Phases } from "@/components/sections/Phases";
-import { Capabilities } from "@/components/sections/Capabilities";
+import { Solutions } from "@/components/sections/Solutions";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Team } from "@/components/sections/Team";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -29,7 +29,7 @@ export default function HomePage() {
       <Products />
       <Stats />
       <Phases />
-      <Capabilities />
+      <Solutions />
       <Testimonials />
       <Team />
       <FinalCta />

@@ -259,12 +259,15 @@ export const phases: Phase[] = [
   },
 ];
 
+export const solutionsIntro = "Engineering-led. Design-obsessed. Built to grow with you.";
+
 export const capabilities: Capability[] = [
   {
     n: "01",
     id: "web-design",
     group: "BUILD",
     title: "Web Design",
+    tagline: "Websites that sell, not just sit there.",
     text: "We design and develop powerful websites that not only catch attention but also bring money into your account.",
     includes: ["Advanced animations", "Responsive web design", "Design systems"],
     image: "/placeholder/capability-web-design.svg",
@@ -274,6 +277,7 @@ export const capabilities: Capability[] = [
     id: "web-development",
     group: "BUILD",
     title: "Web Development",
+    tagline: "Built fast. Runs without glitches.",
     text: "Static or dynamic, we deliver the website you want without technical glitches. Smooth-running, fast and easy to grow.",
     includes: ["Latest technologies", "Custom features", "Web apps"],
     image: "/placeholder/capability-web-development.svg",
@@ -283,6 +287,7 @@ export const capabilities: Capability[] = [
     id: "app-development",
     group: "BUILD",
     title: "App Development",
+    tagline: "Apps people keep on their phone.",
     text: "From a startup's first app to an enterprise's mobile presence — apps that drive engagement and growth.",
     includes: ["Android applications", "iOS applications", "Cross-platform"],
     image: "/placeholder/capability-app-development.svg",
@@ -292,6 +297,7 @@ export const capabilities: Capability[] = [
     id: "graphic-design",
     group: "BRAND",
     title: "Brand & Graphic Design",
+    tagline: "A brand people recognise at a glance.",
     text: "Ideas turned into visuals with creativity and precision. A brand people recognise and trust.",
     includes: ["Creative visual solutions", "Tailored design for impact", "Brand identity"],
     image: "/placeholder/capability-graphic-design.svg",
@@ -301,6 +307,7 @@ export const capabilities: Capability[] = [
     id: "copywriting",
     group: "BRAND",
     title: "Copywriting",
+    tagline: "Words that earn trust in one read.",
     text: "Copy that blends human emotion with the real benefits of your service. Instant credibility people trust.",
     includes: ["Website copy", "Product messaging", "Sales pages"],
     image: "/placeholder/capability-copywriting.svg",
@@ -310,6 +317,7 @@ export const capabilities: Capability[] = [
     id: "seo",
     group: "GROW",
     title: "SEO",
+    tagline: "Found by the people looking for you.",
     text: "We optimise websites to rank higher on search engines and bring in targeted traffic that converts.",
     includes: ["Technical SEO", "On-page optimisation", "Search strategy"],
     image: "/placeholder/capability-seo.svg",

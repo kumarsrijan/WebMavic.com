@@ -50,6 +50,8 @@ export type Capability = {
   id: string;
   group: CapabilityGroup;
   title: string;
+  /** One-line promise shown on the homepage Solutions cards. */
+  tagline: string;
   text: string;
   includes: string[];
   image: string;

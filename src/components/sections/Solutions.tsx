@@ -1,0 +1,60 @@
+import Link from "next/link";
+import { capabilities, solutionsIntro } from "@/content/site";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SystemLabel } from "@/components/ui/SystemLabel";
+import { Media } from "@/components/ui/Media";
+
+/**
+ * Homepage solutions: full-width cards that stack over each other while scrolling.
+ * Pure CSS sticky positioning — no JS, works on touch and with reduced motion.
+ */
+export function Solutions() {
+  return (
+    <section aria-labelledby="solutions-title" className="container-x py-[clamp(96px,12vw,180px)]">
+      <div className="mb-16 grid-12 items-end gap-y-6">
+        <SectionHeading eyebrow="Capabilities / 01–06" title="Solutions." id="solutions-title" className="col-span-12 md:col-span-7" />
+        <p className="col-span-12 max-w-[34ch] text-[clamp(18px,1.6vw,24px)] leading-snug md:col-span-5">{solutionsIntro}</p>
+      </div>
+
+      <ol className="flex flex-col gap-6">
+        {capabilities.map((c, i) => {
+          const dark = i % 2 === 1;
+          return (
+            <li
+              key={c.id}
+              className={`sticky flex min-h-[min(78svh,720px)] flex-col justify-between overflow-hidden rounded-[var(--radius-media)] p-[clamp(24px,3.5vw,56px)] shadow-[0_-12px_40px_-20px_rgb(0_0_0/0.35)] ${dark ? "theme-dark" : "border border-line bg-[#EFEBE3]"}`}
+              style={{ top: `calc(88px + ${i * 14}px)` }}
+            >
+              <div className="flex items-start justify-between gap-6">
+                <span className="text-[clamp(48px,6vw,96px)] font-medium leading-none tracking-[-0.04em] text-accent">{c.n}</span>
+                <SystemLabel className={dark ? "text-white/70" : ""}>{c.group}</SystemLabel>
+              </div>
+
+              <h3 className="mt-10 max-w-[12ch] text-[clamp(48px,8vw,140px)] font-medium leading-[0.92] tracking-[-0.045em]">{c.title}.</h3>
+
+              <div className="mt-10 grid-12 items-end gap-y-8">
+                <div className="col-span-12 md:col-span-7">
+                  <p className="text-[clamp(22px,2.4vw,36px)] font-medium leading-tight tracking-[-0.03em]">{c.tagline}</p>
+                  <p className={`mt-4 max-w-[48ch] ${dark ? "text-white/70" : "text-ink/75"}`}>{c.text}</p>
+                  <div className="mt-6 flex flex-wrap items-center gap-2">
+                    {c.includes.map((x) => (
+                      <span key={x} className="label rounded-full border border-line px-3 py-1.5">
+                        {x}
+                      </span>
+                    ))}
+                    <Link href={`/services#${c.id}`} className="label ml-2 inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+                      More <span className="sr-only">on {c.title}</span> →
+                    </Link>
+                  </div>
+                </div>
+                <div className="relative col-span-12 hidden aspect-[4/3] overflow-hidden rounded-[10px] md:col-span-4 md:col-start-9 md:block">
+                  <Media src={c.image} alt="" fill sizes="30vw" className="object-cover" />
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
