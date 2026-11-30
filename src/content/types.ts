@@ -13,6 +13,8 @@ export type Project = {
   /** One-line result. Real facts only — leave undefined when there is none. */
   result?: string;
   summary: string;
+  /** Public URL of the live product or site, if any. */
+  liveUrl?: string;
   desktopImage: string;
   mobileImage: string;
   body: { heading: string; text: string }[];

@@ -95,8 +95,9 @@ export const projects: Project[] = [
     tags: ["Startup website", "Web", "Brand"],
     result: "Partner since March 2024",
     summary: "A drone company in Abu Dhabi needed a web presence as serious as its hardware. We built it, and kept going.",
-    desktopImage: "/images/vistadrone.png",
-    mobileImage: "/placeholder/vistadrone-mobile.svg",
+    liveUrl: "https://www.vistadrone.me/",
+    desktopImage: "/images/vistadrone-desktop.png",
+    mobileImage: "/images/vistadrone-mobile.png",
     body: [
       {
         heading: "The brief.",

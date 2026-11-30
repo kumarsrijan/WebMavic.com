@@ -79,9 +79,18 @@ export default function CaseStudyPage({ params }: Params) {
               ))}
             </ul>
           </div>
-          {project.kind === "product" && (
-            <div>
-              <Button href={`/products/${project.slug}`}>See the product</Button>
+          {(project.liveUrl || project.kind === "product") && (
+            <div className="flex flex-wrap gap-3">
+              {project.liveUrl && (
+                <Button href={project.liveUrl} external>
+                  Visit the live site
+                </Button>
+              )}
+              {project.kind === "product" && (
+                <Button href={`/products/${project.slug}`} variant={project.liveUrl ? "ghost" : "primary"}>
+                  See the product
+                </Button>
+              )}
             </div>
           )}
         </div>

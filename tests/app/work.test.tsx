@@ -23,6 +23,13 @@ describe("/work/[slug]", () => {
     expect(() => CaseStudyPage({ params: { slug: "nope" } })).toThrow("NEXT_NOT_FOUND");
   });
 
+  it("links VistaDrone's live site in a new tab", () => {
+    render(CaseStudyPage({ params: { slug: "vistadrone" } }));
+    const link = screen.getByRole("link", { name: /visit the live site/i });
+    expect(link).toHaveAttribute("href", "https://www.vistadrone.me/");
+    expect(link).toHaveAttribute("target", "_blank");
+  });
+
   it("renders a known case study with its name as the h1", () => {
     render(CaseStudyPage({ params: { slug: "vistadrone" } }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("VistaDrone");
