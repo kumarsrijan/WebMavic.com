@@ -7,7 +7,7 @@ export function Team({ id }: { id?: string }) {
   return (
     <section id={id} aria-labelledby="team-title" className="container-x scroll-mt-24 border-t border-line py-[clamp(96px,12vw,180px)]">
       <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-        <SectionHeading eyebrow="Team" title="Engineers, designers, builders." id="team-title" size="md" className="max-w-[16ch]" />
+        <SectionHeading eyebrow="Team" title="Engineers, designers, builders." id="team-title" size="md" className="[&_h2]:max-w-[16ch]" />
         <span className="label inline-flex items-center gap-2 rounded-full border border-line px-3 py-2">
           <span aria-hidden className="size-1.5 rounded-full bg-accent" />
           {site.credential}

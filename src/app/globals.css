@@ -147,3 +147,8 @@ html.preload .preloader {
 .phases.is-pinned [data-phase] {
   grid-area: 1 / 1;
 }
+/* Pinned content must fit the screen: anything taller can never be scrolled to. */
+.phases.is-pinned .phases-inner {
+  height: 100svh;
+  overflow: hidden;
+}
