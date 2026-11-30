@@ -37,13 +37,19 @@ export function ZoomThrough() {
       let o = measure();
       gsap.set(mark, { transformOrigin: `${o.ox}px ${o.oy}px` });
 
+      const letters = gsap.utils.toArray<HTMLElement>("[data-letter]", mark);
+      const shine = mark.querySelectorAll("[data-shine] > span");
+      const heavy = mark.querySelectorAll("[data-spot], [data-zoom-lights]");
+
       const tl = gsap.timeline({
+        defaults: { ease: "sine.inOut" },
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=240%",
+          end: "+=300%",
           pin: true,
-          scrub: 0.8,
+          anticipatePin: 1,
+          scrub: 1.2, // trail the scroll a little so every step glides
           invalidateOnRefresh: true,
           onRefresh: () => {
             gsap.set(mark, { x: 0, y: 0, scale: 1 });
@@ -52,14 +58,38 @@ export function ZoomThrough() {
           },
         },
       });
-      // 1. Message fades away; WEBMAVIC glides to the centre and owns the hero.
-      tl.to(section.querySelectorAll("[data-zoom-fade]"), { autoAlpha: 0, y: -80, duration: 0.22, ease: "power2.in" }, 0)
-        .to(mark, { x: () => o.cx, y: () => o.cy, duration: 0.3, ease: "power2.inOut" }, 0.05)
-        // 2. Hold: the full wordmark sits centred for a beat (0.35 → 0.55).
-        // 3. Dive into the green dot until it fills the screen, then hand over.
-        .to(mark, { x: () => o.dx, y: () => o.dy, duration: 0.3, ease: "power2.inOut" }, 0.55)
-        .to(mark, { scale: 60, duration: 0.5, ease: "power3.in" }, 0.6)
-        .to(mark, { autoAlpha: 0, duration: 0.1, ease: "none" }, 1.1);
+
+      // 1 · The message fades away; WEBMAVIC glides to the centre.
+      tl.to(section.querySelectorAll("[data-zoom-fade]"), { autoAlpha: 0, y: -60, duration: 0.18 }, 0)
+        .to(mark, { x: () => o.cx, y: () => o.cy, duration: 0.26, ease: "power2.inOut" }, 0.04)
+
+        // 2 · Centred: a reflection sweeps across the glass, then the letters ripple.
+        .fromTo(shine, { backgroundPosition: "130% 0" }, { backgroundPosition: "-30% 0", duration: 0.1, stagger: 0.013, ease: "none" }, 0.32)
+        .to(letters, { yPercent: -9, duration: 0.07, stagger: 0.014 }, 0.4)
+        .to(letters, { yPercent: 0, duration: 0.07, stagger: 0.014 }, 0.47)
+
+        // Lighten the load before the big zoom: drop the spotlight mask and the blurred lights.
+        .to(heavy, { autoAlpha: 0, duration: 0.06, ease: "none" }, 0.56)
+
+        // 3 · Toward the green dot: letters scatter away and fade while the camera dives in.
+        .to(mark, { x: () => o.dx, y: () => o.dy, duration: 0.24, ease: "power2.inOut" }, 0.6)
+        .to(
+          letters,
+          {
+            xPercent: (i) => -(letters.length - i) * 22,
+            yPercent: (i) => (i % 2 ? -1 : 1) * (14 + i * 3),
+            rotate: (i) => (i % 2 ? -1 : 1) * (4 + i),
+            autoAlpha: 0,
+            duration: 0.26,
+            stagger: { each: 0.012, from: "end" },
+            ease: "power2.in",
+          },
+          0.62,
+        )
+        .to(mark, { scale: 60, duration: 0.42, ease: "expo.in" }, 0.64)
+
+        // 4 · Green fills the screen, then hands over to the next section.
+        .to(mark, { autoAlpha: 0, duration: 0.08, ease: "none" }, 1.1);
     });
     return () => mm.revert();
   });
