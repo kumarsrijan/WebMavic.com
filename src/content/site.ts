@@ -11,6 +11,7 @@ import type {
   NavItem,
   Partnership,
   Phase,
+  Principle,
   Product,
   Project,
   Social,
@@ -39,7 +40,7 @@ export const site = {
 export const nav: NavItem[] = [
   { label: "Work", href: "/work" },
   { label: "Products", href: "/#products" },
-  { label: "Services", href: "/services" },
+  { label: "Solutions", href: "/solutions" },
   { label: "About", href: "/about" },
 ];
 
@@ -265,53 +266,154 @@ export const capabilities: Capability[] = [
   {
     n: "01",
     id: "brand",
+    slug: "brand-strategy-and-design",
     group: "BRAND",
     title: "Brand strategy & design",
     tagline: "Brands with a clear point of view.",
     text: "Positioning, identity and a visual system that make you recognisable — designed to work on a website, an app and a business card alike.",
     includes: ["Brand strategy", "Identity & logo", "Design systems"],
     image: "/placeholder/capability-brand.svg",
+    detail: {
+      payback: {
+        lead: "A brand that's easy to recognise and hard to forget.",
+        text: "We find what makes you different, then carry it through your name, logo, colours, voice and every screen — one consistent thread from your website to your invoices.",
+      },
+      challenge: {
+        lead: "Looking good is easy. Being remembered is not.",
+        text: "Customers meet you on your website, social feeds, WhatsApp, marketplaces and now in AI answers. A brand that isn't built as a system falls apart somewhere along the way.",
+      },
+      stages: [
+        { name: "Define", items: ["Brand strategy & positioning", "Naming", "Brand architecture"] },
+        { name: "Create", items: ["Logo & visual identity", "Design system", "Brand guidelines", "Graphics for social & print"] },
+        { name: "Evolve", items: ["Brand refreshes", "Templates your team can use", "Ongoing design support"] },
+      ],
+      projects: ["vistadrone"],
+    },
   },
   {
     n: "02",
     id: "products",
+    slug: "products-and-platforms",
     group: "BUILD",
     title: "Products & platforms",
     tagline: "From first sketch to shipped software.",
     text: "Web apps, mobile apps and SaaS platforms, engineered to scale. It's how we built EdMavic and CDC Platform — and how we'll build yours.",
     includes: ["Web apps", "Android & iOS", "SaaS platforms"],
     image: "/placeholder/capability-products.svg",
+    detail: {
+      payback: {
+        lead: "Software that ships — and keeps working after launch.",
+        text: "We take an idea from first sketch to a product people use every day: web apps, mobile apps and SaaS platforms on modern, tested code.",
+      },
+      challenge: {
+        lead: "Most products stall between the idea and the second release.",
+        text: "Scope creeps, code gets fragile and teams lose months to rework. We plan in small releases, test as we go and design the architecture to grow.",
+      },
+      stages: [
+        { name: "Plan", items: ["Product discovery", "UX & prototyping", "Technical architecture"] },
+        { name: "Build", items: ["Web apps", "Android & iOS apps", "APIs & integrations", "Admin dashboards"] },
+        { name: "Scale", items: ["Multi-tenant SaaS", "Performance & security", "Maintenance & new features"] },
+      ],
+      projects: ["edmavic", "cdc"],
+    },
   },
   {
     n: "03",
     id: "websites",
+    slug: "websites-and-commerce",
     group: "BUILD",
     title: "Websites & commerce",
     tagline: "Sites and stores that sell around the clock.",
     text: "Fast, good-looking websites and online stores on modern tech — easy for your team to update, without the technical glitches.",
     includes: ["Business websites", "E-commerce", "CMS & hosting"],
     image: "/placeholder/capability-websites.svg",
+    detail: {
+      payback: {
+        lead: "A website that brings in business, not just visitors.",
+        text: "Fast, responsive sites and online stores with clear messaging and a smooth checkout — easy for your team to update without calling a developer.",
+      },
+      challenge: {
+        lead: "Slow, dated sites quietly lose customers.",
+        text: "Most visitors decide in seconds. A slow page, a broken form or a confusing checkout sends them to a competitor — and you never hear about it.",
+      },
+      stages: [
+        { name: "Design", items: ["Site structure & UX", "Responsive web design", "Advanced animations"] },
+        { name: "Build", items: ["Custom websites", "E-commerce stores", "CMS setup", "Payments & form integrations"] },
+        { name: "Run", items: ["Hosting & domains", "Speed & technical health", "Updates & support"] },
+      ],
+      projects: ["vistadrone"],
+    },
   },
   {
     n: "04",
     id: "experience",
+    slug: "customer-experience",
     group: "GROW",
     title: "Customer experience",
     tagline: "Every touchpoint, thought through.",
     text: "We map the journey end to end, so customers find what they need, finish what they start and come back.",
     includes: ["UX research", "Journey design", "Accessibility"],
     image: "/placeholder/capability-experience.svg",
+    detail: {
+      payback: {
+        lead: "Customers who find what they need — and come back.",
+        text: "We map how people actually use your site, app or service, remove the friction and design every step so it feels obvious.",
+      },
+      challenge: {
+        lead: "Every extra step costs you customers.",
+        text: "Confusing navigation, long forms and inconsistent screens add up. Users rarely complain; they just leave.",
+      },
+      stages: [
+        { name: "Understand", items: ["User research & interviews", "Analytics review", "Journey mapping"] },
+        { name: "Design", items: ["Information architecture", "Wireframes & prototypes", "Accessible UI design"] },
+        { name: "Improve", items: ["Usability testing", "Conversion improvements", "Design QA"] },
+      ],
+      projects: ["edmavic", "cdc"],
+    },
   },
   {
     n: "05",
     id: "ai",
+    slug: "working-with-ai",
     group: "GROW",
     title: "Working with AI",
     tagline: "AI that does real work for your team.",
     text: "We find where AI genuinely saves time or makes money, then build it in — assistants, automations and AI features inside your products, with your data staying yours.",
     includes: ["AI assistants", "Workflow automation", "AI product features"],
     image: "/placeholder/capability-ai.svg",
+    detail: {
+      payback: {
+        lead: "AI that saves real hours and real money.",
+        text: "We find the tasks where AI genuinely helps, then build it into your workflow and products — assistants, automations and smart features — with your data staying yours.",
+      },
+      challenge: {
+        lead: "Plenty of AI demos. Very little AI in production.",
+        text: "Tools get bought, tried and forgotten. Real value comes from fitting AI into how your team already works, with guardrails and clear results.",
+      },
+      stages: [
+        { name: "Find", items: ["Use-case discovery", "Data readiness check", "Quick prototypes"] },
+        { name: "Build", items: ["AI assistants & chatbots", "Workflow automation", "AI features in your product"] },
+        { name: "Run", items: ["Accuracy & safety checks", "Cost monitoring", "Team training"] },
+      ],
+      projects: [],
+    },
   },
+];
+
+export const workingWithUs: { title: string; lead: string; items: Principle[] } = {
+  title: "Working with us.",
+  lead: "We build faster with AI. How we treat clients hasn't changed.",
+  items: [
+    { title: "Engineers on every project.", text: "The people you talk to are the people who build. No hand-offs, no lost context." },
+    { title: "AI-accelerated, human-checked.", text: "We use AI to move faster and test more. Everything that ships is reviewed by an engineer." },
+    { title: "You own everything.", text: "Code, designs and data are yours from day one, with full rights on handover." },
+    { title: "Measured by results.", text: "We agree what success looks like up front, then report against it." },
+  ],
+};
+
+export const nextSteps: { title: string; text: string; href: string }[] = [
+  { title: "About WebMavic.", text: "Who's behind the work?", href: "/about" },
+  { title: "Let's talk.", text: "Have a project in mind?", href: "/contact" },
 ];
 
 export const partnerships: Partnership[] = [

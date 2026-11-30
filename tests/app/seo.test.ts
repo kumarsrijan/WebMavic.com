@@ -20,7 +20,7 @@ describe("sitemap", () => {
   const urls = sitemap().map((e) => e.url);
 
   it("lists every new page", () => {
-    for (const path of ["", "/work", "/work/vistadrone", "/work/edmavic", "/work/cdc", "/products/edmavic", "/products/cdc", "/services", "/about", "/contact"]) {
+    for (const path of ["", "/work", "/work/vistadrone", "/work/edmavic", "/work/cdc", "/products/edmavic", "/products/cdc", "/services", "/about", "/contact", "/solutions", "/solutions/working-with-ai"]) {
       expect(urls).toContain(`${BASE}${path}`);
     }
   });

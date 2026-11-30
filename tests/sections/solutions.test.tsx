@@ -20,10 +20,10 @@ describe("Solutions (homepage stacked cards)", () => {
     });
   });
 
-  it("links each card to its service on /services", () => {
+  it("links each card to its solution page", () => {
     render(<Solutions />);
     for (const c of capabilities) {
-      expect(screen.getByRole("link", { name: new RegExp(`more on ${c.title}`, "i") })).toHaveAttribute("href", `/services#${c.id}`);
+      expect(screen.getByRole("link", { name: new RegExp(`more on ${c.title.replace(/[&]/g, "\$&")}`, "i") })).toHaveAttribute("href", `/solutions/${c.slug}`);
     }
   });
 });

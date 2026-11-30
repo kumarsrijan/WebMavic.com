@@ -13,7 +13,7 @@ export function Footer() {
           </a>
         </div>
         <FooterCol title="Studio" className="md:col-start-7">
-          {[...nav, { label: "Contact", href: "/contact" }].map((l) => (
+          {[...nav, { label: "Services", href: "/services" }, { label: "Contact", href: "/contact" }].map((l) => (
             <Link key={l.href} href={l.href} className="hover:text-accent">
               {l.label}
             </Link>

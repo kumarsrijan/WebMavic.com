@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { capabilities } from "@/content/site";
 import type { Capability, CapabilityGroup } from "@/content/types";
@@ -85,7 +86,13 @@ export function Capabilities({ variant = "home" }: { variant?: "home" | "full" }
                       >
                         <div className="overflow-hidden">
                           <div className="grid-12 gap-y-4 pb-8 pl-16">
-                            <p className="col-span-12 max-w-[52ch] text-[clamp(16px,1.3vw,20px)] leading-relaxed text-ink/80 md:col-span-7">{c.text}</p>
+                            <div className="col-span-12 md:col-span-7">
+                              <p className="max-w-[52ch] text-[clamp(16px,1.3vw,20px)] leading-relaxed text-ink/80">{c.text}</p>
+                              <Link href={`/solutions/${c.slug}`} className="label mt-4 inline-flex min-h-11 items-center gap-1 font-medium text-accent-strong underline-offset-4 hover:underline">
+                                Explore <span className="sr-only">{c.title}</span>
+                                <span aria-hidden>→</span>
+                              </Link>
+                            </div>
                             <ul className="col-span-12 flex flex-wrap content-start items-start gap-2 self-start md:col-span-5 md:justify-end">
                               {c.includes.map((i) => (
                                 <li key={i} className="label rounded-full border border-line px-3 py-1.5">

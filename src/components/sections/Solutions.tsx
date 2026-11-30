@@ -25,13 +25,19 @@ const PILL_HOVER: Record<Tone, string> = {
  * Homepage solutions: full-width cards that stack over each other while scrolling.
  * Pure CSS sticky positioning — no JS, works on touch and with reduced motion.
  */
-export function Solutions() {
+export function Solutions({ showHeading = true }: { showHeading?: boolean }) {
   return (
-    <section aria-labelledby="solutions-title" className="container-x py-[clamp(96px,12vw,180px)]">
-      <div className="mb-16 grid-12 items-end gap-y-6">
-        <SectionHeading eyebrow="Capabilities / 01–05" title="Solutions." id="solutions-title" className="col-span-12 md:col-span-7" />
-        <p className="col-span-12 max-w-[34ch] text-[clamp(18px,1.6vw,24px)] leading-snug md:col-span-5">{solutionsIntro}</p>
-      </div>
+    <section aria-labelledby="solutions-title" className={`container-x ${showHeading ? "py-[clamp(96px,12vw,180px)]" : "pb-[clamp(72px,9vw,140px)]"}`}>
+      {showHeading ? (
+        <div className="mb-16 grid-12 items-end gap-y-6">
+          <SectionHeading eyebrow="Capabilities / 01–05" title="Solutions." id="solutions-title" className="col-span-12 md:col-span-7" />
+          <p className="col-span-12 max-w-[34ch] text-[clamp(18px,1.6vw,24px)] leading-snug md:col-span-5">{solutionsIntro}</p>
+        </div>
+      ) : (
+        <h2 id="solutions-title" className="sr-only">
+          All solutions
+        </h2>
+      )}
 
       <ol className="flex flex-col gap-6">
         {capabilities.map((c, i) => {
@@ -63,7 +69,7 @@ export function Solutions() {
                       </span>
                     ))}
                     <Link
-                      href={`/services#${c.id}`}
+                      href={`/solutions/${c.slug}`}
                       className={`label ml-2 inline-flex min-h-11 items-center gap-1 font-medium underline-offset-4 hover:underline ${LINK[tone]}`}
                     >
                       More <span className="sr-only">on {c.title}</span>

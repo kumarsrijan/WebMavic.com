@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { products, projects, site } from "@/content/site";
+import { capabilities, products, projects, site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/work",
     ...projects.map((p) => `/work/${p.slug}`),
     ...products.map((p) => `/products/${p.slug}`),
+    "/solutions",
+    ...capabilities.map((c) => `/solutions/${c.slug}`),
     "/services",
     "/about",
     "/contact",

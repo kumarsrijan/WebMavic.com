@@ -7,6 +7,7 @@ import { Parallax } from "@/components/motion/Parallax";
 import { CountUp } from "@/components/motion/CountUp";
 import { Marquee } from "@/components/motion/Marquee";
 import { Cursor } from "@/components/motion/Cursor";
+import { StaggerIn } from "@/components/motion/StaggerIn";
 
 const HIDDEN = /opacity:\s*0[;"]|visibility:\s*hidden|clip-path:\s*inset\(100%/;
 
@@ -28,6 +29,7 @@ describe("motion primitives render visible content on the server", () => {
     ["Parallax", <Parallax><p>depth</p></Parallax>, "depth"],
     ["CountUp", <CountUp value={42} suffix="+" />, "42"],
     ["Marquee", <Marquee><span>VistaDrone</span></Marquee>, "VistaDrone"],
+    ["StaggerIn", <StaggerIn as="ul"><li>Naming</li><li>Design system</li></StaggerIn>, "Design system"],
   ];
   for (const [name, el, text] of cases) {
     it(`${name} shows its content with no hidden inline state`, () => {

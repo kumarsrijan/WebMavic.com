@@ -1,5 +1,5 @@
 export type Social = { label: string; href: string };
-export type NavItem = { label: "Work" | "Products" | "Services" | "About"; href: string };
+export type NavItem = { label: "Work" | "Products" | "Solutions" | "Services" | "About"; href: string };
 export type Cta = { label: string; href: string };
 
 export type ProjectCategory = "Web" | "App" | "Brand" | "Product";
@@ -45,9 +45,22 @@ export type Phase = { n: "01" | "02" | "03" | "04"; title: string; text: string;
 
 export type CapabilityGroup = "BUILD" | "BRAND" | "GROW";
 
+export type SolutionStage = { name: string; items: string[] };
+
+export type SolutionDetail = {
+  payback: { lead: string; text: string };
+  challenge: { lead: string; text: string };
+  /** Three stages of the capability list, e.g. Define / Create / Evolve. */
+  stages: SolutionStage[];
+  /** Slugs of real projects in `projects` — leave empty rather than invent work. */
+  projects: string[];
+};
+
 export type Capability = {
   n: string;
   id: string;
+  /** URL slug for /solutions/[slug]. */
+  slug: string;
   group: CapabilityGroup;
   title: string;
   /** One-line promise shown on the homepage Solutions cards. */
@@ -55,7 +68,10 @@ export type Capability = {
   text: string;
   includes: string[];
   image: string;
+  detail: SolutionDetail;
 };
+
+export type Principle = { title: string; text: string };
 
 export type Testimonial = {
   author: string;
