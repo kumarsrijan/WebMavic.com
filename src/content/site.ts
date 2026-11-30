@@ -47,6 +47,9 @@ export const nav: NavItem[] = [
 export const hero = {
   eyebrow: "ENGINEERING STUDIO — BY BIT MESRA ENGINEERS",
   title: "Engineered for growth.",
+  /** Hero word roll (desktop): the headline's last word cycles through these and ends on the last one. */
+  titleLead: "Engineered for",
+  rollingWords: ["speed.", "scale.", "users.", "trust.", "launch.", "growth."],
   subhead: "Websites, apps and software for ambitious businesses — designed, built and shipped by engineers.",
   primary: { label: "See our work", href: "/#work" } satisfies Cta,
   secondary: { label: "Book a call", href: "/contact" } satisfies Cta,

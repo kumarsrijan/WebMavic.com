@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { hero, site } from "@/content/site";
-import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { SystemLabel } from "@/components/ui/SystemLabel";
 import { Clock } from "@/components/ui/Clock";
@@ -30,16 +29,24 @@ export function HeroSpotlight() {
             {hero.eyebrow}
           </SystemLabel>
           <div className="grid-12 items-end gap-y-10">
-            <SplitReveal
-              as="h1"
+            <h1
               id="hero-title"
-              by="lines"
-              immediate
-              delay={0.3}
+              aria-label={hero.title}
               className="col-span-12 text-[clamp(48px,7.6vw,132px)] font-medium leading-[0.92] tracking-[-0.045em] lg:col-span-8"
             >
-              {hero.title}
-            </SplitReveal>
+              {hero.titleLead}{" "}
+              {/* Word roll: every word shares one grid cell; only the last is visible without JS. */}
+              <span aria-hidden="true" className="inline-grid overflow-hidden pb-[0.12em] align-bottom">
+                {hero.rollingWords.map((w, i) => {
+                  const last = i === hero.rollingWords.length - 1;
+                  return (
+                    <span key={w} data-roll className={`[grid-area:1/1] ${last ? "text-white" : "invisible text-accent"}`}>
+                      {w}
+                    </span>
+                  );
+                })}
+              </span>
+            </h1>
             <div className="col-span-12 flex flex-col gap-6 lg:col-span-4">
               <p className="max-w-[34ch] text-[clamp(17px,1.4vw,21px)] leading-snug text-white/70">
                 {hero.subhead}
