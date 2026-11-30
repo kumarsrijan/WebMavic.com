@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F7F4EE;
+  --ink: #0E0E0E;
+  --dark: #0A0A0A;
+  --muted: #8A8A85;
+  /* Accent: swap to lime #C6F432 by changing this one line. */
+  --accent: #3D5AFE;
+  --line: rgb(14 14 14 / 0.12);
+  --gutter: clamp(16px, 2vw, 32px);
+}
+
+/* Dark sections set their own surface and line color. */
+.theme-dark {
+  --line: rgb(255 255 255 / 0.12);
+  background: var(--dark);
+  color: #fff;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-dark: var(--dark);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --font-display: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --radius-media: 14px;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(56px, 11vw, 180px);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+@utility display-sm {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(40px, 6vw, 96px);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1680px;
+  padding-inline: var(--gutter);
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

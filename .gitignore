@@ -29,3 +29,4 @@ bun.lock
 pnpm-lock.yaml
 .vercel
 .playwright-mcp/
+.superpowers/
