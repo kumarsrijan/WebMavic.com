@@ -78,6 +78,9 @@ export function Solutions() {
             </li>
           );
         })}
+        {/* Spacer inside the list: sticky cards only stay stuck within the list's content,
+            so this room lets the last card settle on the stack before the stack scrolls away. */}
+        <li aria-hidden className="h-[40svh] list-none" />
       </ol>
     </section>
   );
