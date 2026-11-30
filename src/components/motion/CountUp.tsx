@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, inViewNow, useIdleGSAP } from "@/lib/gsap";
 import { useMotionPrefs } from "@/hooks/useMotionPrefs";
 
 /** Renders the final number on the server; counts up from 0 when scrolled into view. */
@@ -8,10 +8,10 @@ export function CountUp({ value, suffix = "", className }: { value: number; suff
   const ref = useRef<HTMLSpanElement>(null);
   const { reduced } = useMotionPrefs();
 
-  useGSAP(
+  useIdleGSAP(
     () => {
       const el = ref.current;
-      if (!el || reduced) return;
+      if (!el || reduced || inViewNow(el)) return;
       const counter = { v: 0 };
       gsap.to(counter, {
         v: value,
@@ -23,7 +23,7 @@ export function CountUp({ value, suffix = "", className }: { value: number; suff
         },
       });
     },
-    { dependencies: [reduced, value, suffix], scope: ref },
+    { scope: ref, dependencies: [reduced, value, suffix] },
   );
 
   return (

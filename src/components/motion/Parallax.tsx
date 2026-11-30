@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, useIdleGSAP } from "@/lib/gsap";
 import { useMotionPrefs } from "@/hooks/useMotionPrefs";
 
 /** Moves its child by ±amount of its height while scrolling past. Off on touch and reduced motion. */
@@ -9,7 +9,7 @@ export function Parallax({ children, amount = 0.12, className }: { children: Rea
   const inner = useRef<HTMLDivElement>(null);
   const { reduced, coarse } = useMotionPrefs();
 
-  useGSAP(
+  useIdleGSAP(
     () => {
       if (!outer.current || !inner.current || reduced || coarse) return;
       gsap.fromTo(
@@ -23,7 +23,7 @@ export function Parallax({ children, amount = 0.12, className }: { children: Rea
         },
       );
     },
-    { dependencies: [reduced, coarse, amount], scope: outer },
+    { scope: outer, dependencies: [reduced, coarse, amount] },
   );
 
   return (

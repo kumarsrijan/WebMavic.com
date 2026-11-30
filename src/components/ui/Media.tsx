@@ -1,7 +1,7 @@
 import Image, { type ImageProps } from "next/image";
 
 /** next/image that skips optimisation for SVG placeholders. */
-export function Media(props: ImageProps) {
+export function Media({ alt, unoptimized, ...props }: ImageProps) {
   const src = typeof props.src === "string" ? props.src : "";
-  return <Image {...props} unoptimized={props.unoptimized ?? src.endsWith(".svg")} />;
+  return <Image alt={alt} {...props} unoptimized={unoptimized ?? src.endsWith(".svg")} />;
 }

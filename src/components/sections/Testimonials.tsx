@@ -35,8 +35,10 @@ export function Testimonials() {
                   </blockquote>
                   <ul className="mt-2 flex gap-2">
                     {t.reactions.map((r) => (
-                      <li key={r.label} aria-label={r.label} role="img" className="rounded-full border border-line bg-white px-2.5 py-1 text-sm">
-                        {r.emoji}
+                      <li key={r.label} className="rounded-full border border-line bg-white px-2.5 py-1 text-sm">
+                        <span role="img" aria-label={r.label}>
+                          {r.emoji}
+                        </span>
                       </li>
                     ))}
                   </ul>

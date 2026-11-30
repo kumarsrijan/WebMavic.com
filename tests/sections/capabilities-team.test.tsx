@@ -45,5 +45,7 @@ describe("Testimonials", () => {
       expect(screen.getByText(t.author)).toBeInTheDocument();
       expect(screen.getAllByLabelText(t.reactions[0].label).length).toBeGreaterThan(0);
     }
+    // role="img" belongs on an inner element, never on the <li> itself
+    expect(document.querySelectorAll("li[role]")).toHaveLength(0);
   });
 });

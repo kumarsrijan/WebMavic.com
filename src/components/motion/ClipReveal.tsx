@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, inViewNow, useIdleGSAP } from "@/lib/gsap";
 import { useMotionPrefs } from "@/hooks/useMotionPrefs";
 
 /** Wipes its child in from the bottom when it scrolls into view. */
@@ -8,9 +8,9 @@ export function ClipReveal({ children, className }: { children: React.ReactNode;
   const ref = useRef<HTMLDivElement>(null);
   const { reduced } = useMotionPrefs();
 
-  useGSAP(
+  useIdleGSAP(
     () => {
-      if (!ref.current || reduced) return;
+      if (!ref.current || reduced || inViewNow(ref.current)) return;
       gsap.from(ref.current, {
         clipPath: "inset(100% 0% 0% 0%)",
         duration: 1.2,
@@ -18,7 +18,7 @@ export function ClipReveal({ children, className }: { children: React.ReactNode;
         scrollTrigger: { trigger: ref.current, start: "top 85%", once: true },
       });
     },
-    { dependencies: [reduced], scope: ref },
+    { scope: ref, dependencies: [reduced] },
   );
 
   return (
