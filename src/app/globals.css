@@ -156,3 +156,8 @@ html.preload .preloader {
   height: 100svh;
   overflow: hidden;
 }
+
+/* Showreel starts as an inset rounded card; HeroToReel opens it to full width on desktop. */
+.reel-card {
+  clip-path: inset(0 var(--gutter) round var(--radius-media));
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { Showreel } from "@/components/sections/Showreel";
+import { HeroToReel } from "@/components/motion/HeroToReel";
 import { Intro } from "@/components/sections/Intro";
 import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { SelectedWork } from "@/components/sections/SelectedWork";
@@ -23,6 +24,7 @@ export default function HomePage() {
     <>
       <Hero />
       <Showreel />
+      <HeroToReel />
       <Intro />
       <LogoMarquee />
       <SelectedWork />

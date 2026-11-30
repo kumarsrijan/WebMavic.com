@@ -14,7 +14,7 @@ export function Hero() {
         </SystemLabel>
       </div>
 
-      <div className="container-x">
+      <div data-hero-fade className="container-x will-change-transform">
         <SystemLabel className="mb-8 block text-ink">{hero.eyebrow}</SystemLabel>
         <SplitReveal as="h1" id="hero-title" by="chars" hoverLetters immediate className="display max-w-[12ch] text-[clamp(64px,13vw,200px)]">
           {hero.title}
