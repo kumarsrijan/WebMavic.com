@@ -16,7 +16,7 @@ export function FinalCta() {
         <Magnetic strength={0.4}>
           <a
             href={`mailto:${site.email}`}
-            className="flex size-[clamp(120px,12vw,168px)] items-center justify-center rounded-full bg-accent text-center text-[15px] font-medium text-white transition-transform duration-500 hover:scale-105"
+            className="flex size-[clamp(120px,12vw,168px)] items-center justify-center rounded-full bg-accent text-center text-[15px] font-medium text-ink transition-transform duration-500 hover:scale-105"
           >
             Start a
             <br />

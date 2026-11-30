@@ -12,7 +12,7 @@ type Props = {
 };
 
 const styles = {
-  primary: "bg-ink text-bg hover:bg-accent hover:text-white [.theme-dark_&]:bg-white [.theme-dark_&]:text-ink",
+  primary: "bg-ink text-bg hover:bg-accent hover:text-ink [.theme-dark_&]:bg-white [.theme-dark_&]:text-ink",
   ghost: "border border-current hover:bg-ink hover:text-bg [.theme-dark_&]:hover:bg-white [.theme-dark_&]:hover:text-ink",
 };
 

@@ -26,7 +26,7 @@ export function Solutions() {
               style={{ top: `calc(88px + ${i * 14}px)` }}
             >
               <div className="flex items-start justify-between gap-6">
-                <span className="text-[clamp(48px,6vw,96px)] font-medium leading-none tracking-[-0.04em] text-accent">{c.n}</span>
+                <span className="text-[clamp(48px,6vw,96px)] font-medium leading-none tracking-[-0.04em] text-accent-strong">{c.n}</span>
                 <SystemLabel className={dark ? "text-white/70" : ""}>{c.group}</SystemLabel>
               </div>
 

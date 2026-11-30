@@ -5,8 +5,10 @@
   --ink: #0E0E0E;
   --dark: #0A0A0A;
   --muted: #6B6A65; /* brief: #8A8A85, darkened to pass AA for 11px labels */
-  /* Accent: swap to lime #C6F432 by changing this one line. */
-  --accent: #3D5AFE;
+  /* Accent: WebMavic brand green (old site --theme-color). Text on it is always ink. */
+  --accent: #06D889;
+  /* Darker green for green text and focus rings on light backgrounds (AA). */
+  --accent-strong: #047A4E;
   --line: rgb(14 14 14 / 0.12);
   --gutter: clamp(16px, 2vw, 32px);
 }
@@ -15,6 +17,7 @@
 .theme-dark {
   --line: rgb(255 255 255 / 0.12);
   --muted: #9a9993; /* AA on --dark */
+  --accent-strong: var(--accent); /* bright green already reads on dark */
   background: var(--dark);
   color: #fff;
 }
@@ -25,6 +28,7 @@
   --color-dark: var(--dark);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-line: var(--line);
   --font-display: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -46,11 +50,11 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
   border-radius: 2px;
 }

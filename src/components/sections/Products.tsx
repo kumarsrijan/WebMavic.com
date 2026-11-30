@@ -47,8 +47,8 @@ function ProductBento({ product, flip }: { product: Product; flip: boolean }) {
         </ClipReveal>
       </div>
       <div className="col-span-12 grid grid-cols-2 gap-[var(--gutter)] lg:col-span-4">
-        <div className="col-span-2 flex flex-col justify-between rounded-[var(--radius-media)] bg-accent p-6 text-white">
-          <SystemLabel className="text-white">{product.name} / system</SystemLabel>
+        <div className="col-span-2 flex flex-col justify-between rounded-[var(--radius-media)] bg-accent p-6 text-ink">
+          <SystemLabel className="text-ink">{product.name} / system</SystemLabel>
           <p className="mt-10 text-[clamp(22px,2vw,30px)] font-medium leading-tight tracking-[-0.03em]">{product.oneLiner}</p>
         </div>
         {tiles.map((f) => (
