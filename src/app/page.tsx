@@ -3,6 +3,9 @@ import { Showreel } from "@/components/sections/Showreel";
 import { Intro } from "@/components/sections/Intro";
 import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { SelectedWork } from "@/components/sections/SelectedWork";
+import { Products } from "@/components/sections/Products";
+import { Stats } from "@/components/sections/Stats";
+import { Phases } from "@/components/sections/Phases";
 
 export default function HomePage() {
   return (
@@ -12,6 +15,9 @@ export default function HomePage() {
       <Intro />
       <LogoMarquee />
       <SelectedWork />
+      <Products />
+      <Stats />
+      <Phases />
     </>
   );
 }

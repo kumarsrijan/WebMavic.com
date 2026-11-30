@@ -134,3 +134,15 @@ html.has-cursor * {
 html.preload .preloader {
   display: flex;
 }
+
+/* Phases: stacked only while pinned (desktop + motion); otherwise a plain list. */
+.phases:not(.is-pinned) [data-progress-track] {
+  display: none;
+}
+.phases.is-pinned .phases-stack {
+  display: grid;
+  align-content: center;
+}
+.phases.is-pinned [data-phase] {
+  grid-area: 1 / 1;
+}
