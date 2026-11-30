@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<rect width="1200" height="900" fill="#E6E2D9"/>
+<path d="M0 0L1200 900M1200 0L0 900" stroke="#0E0E0E" stroke-opacity=".08" stroke-width="2"/>
+<text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="30" fill="#8A8A85" letter-spacing="1">PLACEHOLDER — PHASE 02 — DESIGN VISUAL</text>
+</svg>
