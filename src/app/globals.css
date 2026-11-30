@@ -113,3 +113,19 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+/* Native cursor hidden only when the custom cursor is active (fine pointers). */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
