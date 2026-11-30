@@ -28,7 +28,8 @@ export function SplitReveal({ as: Tag = "h2", by = "lines", hoverLetters, immedi
       // Scroll reveals are set up at idle; skip ones already on screen so they don't flicker.
       if (!immediate && inViewNow(el)) return;
       const type = hoverLetters && !coarse ? "lines,words,chars" : by === "lines" ? "lines" : `lines,${by}`;
-      const split = SplitText.create(el, { type, mask: "lines", aria: "auto" });
+      // aria-label is only valid on headings here; paragraphs keep their text readable as-is.
+      const split = SplitText.create(el, { type, mask: "lines", aria: Tag === "p" ? "none" : "auto" });
       // Masks clip at the line box; with tight leading that cuts descenders, so give them room.
       (split.masks as HTMLElement[]).forEach((m) => {
         m.style.paddingBottom = "0.14em";

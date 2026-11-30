@@ -118,7 +118,7 @@ export function EnquiryForm({ source, fields = ["budget", "foundVia"], submitLab
         <button
           type="submit"
           disabled={status === "sending"}
-          className={`inline-flex min-h-12 items-center rounded-full px-7 text-[15px] font-medium transition-colors disabled:opacity-60 ${tone === "dark" ? "bg-white text-ink hover:bg-accent hover:text-ink" : "bg-ink text-bg hover:bg-accent hover:text-ink"}`}
+          className={`inline-flex min-h-12 items-center rounded-full px-7 text-[15px] font-medium transition-[color,background-color,scale] duration-200 ease-snappy active:scale-[0.97] disabled:opacity-60 ${tone === "dark" ? "bg-white text-ink hover:bg-accent hover:text-ink" : "bg-ink text-bg hover:bg-accent hover:text-ink"}`}
         >
           {status === "sending" ? "Sending…" : submitLabel}
         </button>

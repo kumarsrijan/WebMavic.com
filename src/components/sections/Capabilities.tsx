@@ -73,7 +73,7 @@ export function Capabilities({ variant = "home" }: { variant?: "home" | "full" }
                         className="group flex min-h-11 w-full items-baseline gap-6 py-6 text-left"
                       >
                         <span className="label w-10 shrink-0 text-muted">{c.n}</span>
-                        <span className="flex-1 text-[clamp(32px,5vw,80px)] font-medium leading-[0.95] tracking-[-0.04em] transition-transform duration-500 group-hover:translate-x-3">
+                        <span className="flex-1 text-[clamp(32px,5vw,80px)] font-medium leading-[0.95] tracking-[-0.04em] transition-transform duration-[250ms] ease-snappy group-hover:translate-x-3">
                           {c.title}
                         </span>
                         <span aria-hidden className={`text-2xl text-accent-strong transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>

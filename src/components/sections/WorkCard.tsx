@@ -14,14 +14,14 @@ export function WorkCard({ project, size = "lg" }: { project: Project; size?: "l
             alt={`${project.name} on desktop`}
             fill
             sizes="(min-width: 768px) 66vw, 100vw"
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+            className="object-cover object-top transition-transform duration-[600ms] ease-snappy group-hover:scale-105"
           />
           <div className="absolute bottom-[6%] right-[5%] w-[18%] min-w-[72px] overflow-hidden rounded-[10px] shadow-2xl ring-1 ring-black/10">
             <div className="relative aspect-[390/844]">
               <Media src={project.mobileImage} alt={`${project.name} on mobile`} fill sizes="200px" className="object-cover" />
             </div>
           </div>
-          <ul className="absolute left-4 top-4 flex flex-wrap gap-2 transition-all duration-500 pointer-fine:translate-y-2 pointer-fine:opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+          <ul className="absolute left-4 top-4 flex flex-wrap gap-2 transition-[translate,opacity] duration-[300ms] ease-snappy pointer-fine:translate-y-2 pointer-fine:opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
             {project.tags.map((t) => (
               <li key={t}>
                 <Tag className="border-transparent bg-white/90 backdrop-blur">{t}</Tag>

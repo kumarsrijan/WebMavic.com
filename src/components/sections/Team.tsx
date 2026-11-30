@@ -22,7 +22,7 @@ export function Team({ id }: { id?: string }) {
                 alt={`${m.name}, ${m.role}`}
                 fill
                 sizes="(min-width: 1024px) 25vw, 50vw"
-                className="object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0 group-focus:grayscale-0"
+                className="object-cover grayscale transition-[scale,filter] duration-[600ms] ease-snappy group-hover:scale-105 group-hover:grayscale-0 group-focus:grayscale-0"
               />
               <figcaption className="absolute inset-x-3 bottom-3 translate-y-2 rounded-[10px] bg-bg/95 p-3 text-sm opacity-0 backdrop-blur transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100">
                 {m.line}

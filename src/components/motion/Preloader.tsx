@@ -29,7 +29,7 @@ export function Preloader() {
       onUpdate: () => {
         if (count.current) count.current.textContent = String(Math.round(counter.v)).padStart(3, "0");
       },
-    }).to(root.current, { yPercent: -100, duration: 0.35, ease: "power4.in" });
+    }).to(root.current, { yPercent: -100, duration: 0.35, ease: "expo.inOut" });
     return () => {
       tl.kill();
       html.classList.remove("preload");

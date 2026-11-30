@@ -17,11 +17,11 @@ const styles = {
 };
 
 export function Button({ href, children, variant = "primary", magnetic, external, className = "" }: Props) {
-  const cls = `group inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-colors duration-300 ${styles[variant]} ${className}`;
+  const cls = `group inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-[color,background-color,border-color,scale] duration-200 ease-snappy active:scale-[0.97] ${styles[variant]} ${className}`;
   const inner = (
     <>
       {children}
-      <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+      <ArrowUpRight aria-hidden className="size-4 transition-transform duration-200 ease-snappy group-hover:rotate-45" />
     </>
   );
   const link = external ? (

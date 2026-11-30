@@ -61,7 +61,9 @@ export function Header() {
 
   return (
     <header ref={headerRef}>
-      <div className="fixed inset-x-0 top-0 z-50 text-white mix-blend-difference">
+      <div
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,color] duration-200 ${open ? "border-transparent bg-transparent text-white" : "border-line bg-bg/95 text-ink backdrop-blur-md"}`}
+      >
         <div className="container-x flex h-20 items-center justify-between gap-6">
           <Link href="/" className="text-[18px] font-semibold tracking-[0.02em]" aria-label="WebMavic home">
             WEBMAVIC
@@ -82,7 +84,7 @@ export function Header() {
               <Magnetic>
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-11 items-center rounded-full border border-white px-5 text-[15px] font-medium transition-colors hover:bg-white hover:text-black"
+                  className="inline-flex min-h-11 items-center rounded-full border border-current px-5 text-[15px] font-medium transition-[color,background-color,scale] duration-200 ease-snappy hover:border-ink hover:bg-ink hover:text-bg active:scale-[0.97]"
                 >
                   Let&apos;s talk
                 </Link>
@@ -94,7 +96,7 @@ export function Header() {
               aria-expanded={open}
               aria-controls={MENU_ID}
               onClick={() => (open ? close() : setOpen(true))}
-              className="label inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-[12px] text-white"
+              className="label inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-[12px] transition-transform duration-150 active:scale-[0.97]"
             >
               {open ? "Close menu" : "Menu"}
             </button>

@@ -33,6 +33,8 @@
   --font-display: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --radius-media: 14px;
+  /* Strong ease-out for UI feedback (hover, press). */
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html {
