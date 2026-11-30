@@ -1,7 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Hero } from "@/components/sections/Hero";
+import { DarkHero as Hero } from "@/components/sections/DarkHero";
 import { Showreel } from "@/components/sections/Showreel";
 import { HeroToReel } from "@/components/motion/HeroToReel";
 

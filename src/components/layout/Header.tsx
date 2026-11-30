@@ -12,6 +12,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [overDark, setOverDark] = useState(false);
   const lenis = useLenis();
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -35,6 +36,30 @@ export function Header() {
 
   // Close on route change.
   useEffect(() => setOpen(false), [pathname]);
+
+  // Match the section behind the bar: dark sections get a dark bar with white text.
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      if (typeof document.elementsFromPoint !== "function") return;
+      const behind = document
+        .elementsFromPoint(window.innerWidth / 2, 40)
+        .find((el) => !headerRef.current?.contains(el));
+      setOverDark(Boolean(behind?.closest(".theme-dark")));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
 
   // Escape closes; Tab stays inside the header + menu.
   useEffect(() => {
@@ -62,7 +87,7 @@ export function Header() {
   return (
     <header ref={headerRef}>
       <div
-        className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,color] duration-200 ${open ? "border-transparent bg-transparent text-white" : "border-line bg-bg/95 text-ink backdrop-blur-md"}`}
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,color] duration-200 ${open ? "border-transparent bg-transparent text-white" : overDark ? "border-white/10 bg-dark/80 text-white backdrop-blur-md" : "border-line bg-bg/95 text-ink backdrop-blur-md"}`}
       >
         <div className="container-x flex h-20 items-center justify-between gap-6">
           <Link href="/" className="text-[18px] font-semibold tracking-[0.02em]" aria-label="WebMavic home">
@@ -84,7 +109,7 @@ export function Header() {
               <Magnetic>
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-11 items-center rounded-full border border-current px-5 text-[15px] font-medium transition-[color,background-color,scale] duration-200 ease-snappy hover:border-ink hover:bg-ink hover:text-bg active:scale-[0.97]"
+                  className={`inline-flex min-h-11 items-center rounded-full border border-current px-5 text-[15px] font-medium transition-[color,background-color,scale] duration-200 ease-snappy active:scale-[0.97] ${overDark || open ? "hover:bg-white hover:text-ink" : "hover:border-ink hover:bg-ink hover:text-bg"}`}
                 >
                   Let&apos;s talk
                 </Link>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/sections/Hero";
+import { DarkHero } from "@/components/sections/DarkHero";
 import { Showreel } from "@/components/sections/Showreel";
 import { HeroToReel } from "@/components/motion/HeroToReel";
 import { Intro } from "@/components/sections/Intro";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <DarkHero />
       <Showreel />
       <HeroToReel />
       <Intro />

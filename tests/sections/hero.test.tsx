@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Hero } from "@/components/sections/Hero";
+import { DarkHero as Hero } from "@/components/sections/DarkHero";
 
 describe("Hero", () => {
   it("has exactly one h1 with the headline", () => {

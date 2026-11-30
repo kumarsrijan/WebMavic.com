@@ -5,13 +5,13 @@ import { SystemLabel } from "@/components/ui/SystemLabel";
 import { Clock } from "@/components/ui/Clock";
 import Link from "next/link";
 
-/** SPIKE: dark first screen — the message on top, the giant WEBMAVIC wordmark faint behind it. */
+/** Homepage first screen: the message on top, the giant WEBMAVIC wordmark faint behind it, cropped by the fold. */
 export function DarkHero() {
   return (
     <section aria-labelledby="hero-title" className="theme-dark relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-10 pt-28">
       {/* Giant faint wordmark behind everything */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-[-1.5vw] select-none">
-        <p aria-hidden className="whitespace-nowrap text-center text-[17.5vw] font-semibold leading-[0.8] tracking-[-0.05em] text-white/[0.06]">
+      <div className="pointer-events-none absolute inset-x-0 bottom-[-6.5vw] select-none">
+        <p aria-hidden className="whitespace-nowrap text-center text-[19vw] font-semibold leading-[0.8] tracking-[-0.05em] text-white/[0.07]">
           WEBMAVIC<span className="text-accent/70">.</span>
         </p>
       </div>
