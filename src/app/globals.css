@@ -139,7 +139,7 @@ html.has-cursor * {
 
 /* Preloader: only visible when the head script set html.preload */
 html.preload .preloader {
-  display: flex;
+  display: block;
 }
 
 /* Phases: stacked only while pinned (desktop + motion); otherwise a plain list. */

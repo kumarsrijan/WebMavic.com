@@ -44,7 +44,7 @@ export function SplitReveal({ as: Tag = "h2", by = "lines", hoverLetters, immedi
         ease: "power4.out",
         stagger: by === "chars" ? 0.02 : 0.08,
         // Immediate reveals wait for the first-visit preloader to finish.
-        delay: immediate && document.documentElement.classList.contains("preload") ? delay + 1.25 : delay,
+        delay: immediate && document.documentElement.classList.contains("preload") ? delay + 1.6 : delay,
         scrollTrigger: immediate ? undefined : { trigger: el, start: "top 85%", once: true },
       });
 
