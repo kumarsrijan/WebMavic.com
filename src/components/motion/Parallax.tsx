@@ -28,7 +28,7 @@ export function Parallax({ children, amount = 0.12, className }: { children: Rea
 
   return (
     <div ref={outer} className={`overflow-hidden ${className ?? ""}`}>
-      <div ref={inner} className="h-full w-full will-change-transform">
+      <div ref={inner} className="relative h-full w-full will-change-transform">
         {children}
       </div>
     </div>
