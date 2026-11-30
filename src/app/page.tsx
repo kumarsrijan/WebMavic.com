@@ -9,6 +9,7 @@ import { Phases } from "@/components/sections/Phases";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Team } from "@/components/sections/Team";
+import { FinalCta } from "@/components/sections/FinalCta";
 
 export default function HomePage() {
   return (
@@ -24,6 +25,7 @@ export default function HomePage() {
       <Capabilities />
       <Testimonials />
       <Team />
+      <FinalCta />
     </>
   );
 }
