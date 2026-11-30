@@ -25,6 +25,8 @@ export function SplitReveal({ as: Tag = "h2", by = "lines", hoverLetters, immedi
     () => {
       const el = ref.current;
       if (!el || reduced) return;
+      // Page-load headlines stay static on phones/touch: they are the main content paint there.
+      if (immediate && (coarse || window.innerWidth < 768)) return;
       // Scroll reveals are set up at idle; skip ones already on screen so they don't flicker.
       if (!immediate && inViewNow(el)) return;
       const type = hoverLetters && !coarse ? "lines,words,chars" : by === "lines" ? "lines" : `lines,${by}`;

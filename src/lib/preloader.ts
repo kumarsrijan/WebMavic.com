@@ -18,4 +18,5 @@ export function markPreloaderSeen(storage: Pick<Storage, "setItem"> | null): voi
 }
 
 /** Inline script for <head>: decides before first paint whether the preloader runs. Mirrors shouldShowPreloader. */
-export const preloaderScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&sessionStorage.getItem('wm:preloaded')===null)document.documentElement.classList.add('preload')}catch(e){}`;
+// Desktop only: on phones/touch the preloader would just delay the first paint.
+export const preloaderScript = `try{if(matchMedia('(pointer: fine) and (min-width: 768px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&sessionStorage.getItem('wm:preloaded')===null)document.documentElement.classList.add('preload')}catch(e){}`;
