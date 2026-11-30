@@ -402,12 +402,39 @@ export const capabilities: Capability[] = [
 
 export const workingWithUs: { title: string; lead: string; items: Principle[] } = {
   title: "Working with us.",
-  lead: "We build faster with AI. How we treat clients hasn't changed.",
+  lead: "We've rebuilt how we work around AI. Our fundamentals haven't moved.",
   items: [
-    { title: "Engineers on every project.", text: "The people you talk to are the people who build. No hand-offs, no lost context." },
-    { title: "AI-accelerated, human-checked.", text: "We use AI to move faster and test more. Everything that ships is reviewed by an engineer." },
-    { title: "You own everything.", text: "Code, designs and data are yours from day one, with full rights on handover." },
-    { title: "Measured by results.", text: "We agree what success looks like up front, then report against it." },
+    {
+      title: "Engineers on every project.",
+      text: "The people you talk to are the people who build. No hand-offs, no lost context, no account managers in between.",
+      image: "/placeholder/working-01.svg",
+    },
+    {
+      title: "AI-accelerated, human-checked.",
+      text: "AI helps us move faster and test more. Every line that ships is still reviewed by an engineer who owns it.",
+      image: "/placeholder/working-02.svg",
+    },
+    {
+      title: "You own everything.",
+      text: "Code, designs and data are yours from day one. Full rights on handover, no lock-in, no surprises.",
+      image: "/placeholder/working-03.svg",
+    },
+    {
+      title: "Measured by results.",
+      text: "We agree what success looks like before we start, then report against it — not against hours spent.",
+      image: "/placeholder/working-04.svg",
+    },
+  ],
+};
+
+export const values: { title: string; lead: string; items: Principle[] } = {
+  title: "How we show up.",
+  lead: "Our values set the bar — for the work, for our clients and for each other.",
+  items: [
+    { title: "Care like it's ours.", kicker: "We own the outcome.", text: "We take real ownership and follow through. If it matters to you, it matters to us." },
+    { title: "Stay curious.", kicker: "We ask before we assume.", text: "New tools, new angles, honest feedback — we look for the better way, every time." },
+    { title: "Say it straight.", kicker: "Clear, honest, direct.", text: "Especially when it's hard. We flag problems early and own our mistakes." },
+    { title: "Build as one team.", kicker: "No ego, no gaps.", text: "Designers and engineers in one room, sharing the work and the credit with you." },
   ],
 };
 

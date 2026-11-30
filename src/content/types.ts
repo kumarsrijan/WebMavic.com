@@ -71,7 +71,7 @@ export type Capability = {
   detail: SolutionDetail;
 };
 
-export type Principle = { title: string; text: string };
+export type Principle = { title: string; text: string; image?: string; kicker?: string };
 
 export type Testimonial = {
   author: string;

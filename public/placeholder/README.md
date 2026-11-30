@@ -11,3 +11,4 @@ Replace each file with the real asset (same name, or update the path in `src/con
 | cdc-dashboard.png | Real CDC admin dashboard from the public demo |
 
 Stats marked `placeholder: true` in site.ts show a PLACEHOLDER tag until you set real numbers and flip the flag.
+| working-01.svg … working-04.svg | One photo per "Working with us" principle (1000×750) |

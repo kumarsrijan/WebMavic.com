@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="750" viewBox="0 0 1000 750">
+<rect width="1000" height="750" fill="#CFCAC0"/>
+<path d="M0 0L1000 750M1000 0L0 750" stroke="#0E0E0E" stroke-opacity=".12" stroke-width="2"/>
+<rect x="33" y="33" width="934" height="684" fill="none" stroke="#0E0E0E" stroke-opacity=".35" stroke-width="2" stroke-dasharray="10 8" rx="10"/>
+<rect x="66" y="66" width="288.0" height="64.0" rx="10.0" fill="#06D889"/>
+<text x="210.0" y="109.2" text-anchor="middle" font-family="monospace" font-size="32.0" font-weight="700" fill="#0E0E0E" letter-spacing="1">PLACEHOLDER</text>
+<text x="50%" y="375.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="90" font-weight="600" fill="#0E0E0E" letter-spacing="-1">Measured by results</text>
+<text x="50%" y="456.0" text-anchor="middle" font-family="monospace" font-size="34.0" fill="#0E0E0E" fill-opacity=".7">RESULTS / DASHBOARD PHOTO</text>
+</svg>
