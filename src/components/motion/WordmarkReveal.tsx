@@ -4,9 +4,11 @@ import { gsap, useGSAP } from "@/lib/gsap";
 
 /**
  * Landing overlay for the hero (desktop + motion only; hidden otherwise, so no-JS/phones see the hero).
- * A black screen with a white WEBMAVIC and the green dot. Scrolling (pinned) zooms into the centre of the
- * word while the letters fade, so you fly through them onto the black hero; then the headline's last word rolls through [data-roll] words and lands on the final one.
+ * A black screen with an outlined white WEBMAVIC and a white dot. Scrolling (pinned) zooms into the centre
+ * of the word; the outline turns green and fills softly, then fades, so you fly through onto the black hero; then the headline's last word rolls through [data-roll] words and lands on the final one.
  */
+const GREEN = "#06D889"; // --accent; attr tweens need a literal colour
+
 export function WordmarkReveal() {
   const root = useRef<HTMLDivElement>(null);
 
@@ -57,10 +59,11 @@ export function WordmarkReveal() {
         });
         // 1 · Centre zoom through the word, revealing the hero.
         tl.to(el.querySelector("[data-hint]"), { autoAlpha: 0, duration: 0.06, ease: "none" }, 0)
-          .to(dot, { autoAlpha: 0, duration: 0.08, ease: "none" }, 0.03)
+          .to(dot, { attr: { fill: GREEN }, autoAlpha: 0, duration: 0.08, ease: "none" }, 0.03)
           .to(groups, { scale: 80, duration: 0.5, ease: "expo.in" }, 0.03)
-          // Fade the letters as they grow so the zoom never floods the screen white.
-          .to(text, { opacity: 0, duration: 0.3, ease: "power1.in" }, 0.12)
+          // The outline turns green and fills softly as it grows, then fades so the screen never floods.
+          .to(text, { attr: { stroke: GREEN, "fill-opacity": 0.35 }, duration: 0.18, ease: "power1.out" }, 0.03)
+          .to(text, { opacity: 0, duration: 0.24, ease: "power1.in" }, 0.24)
           .to(el, { autoAlpha: 0, duration: 0.06, ease: "none" }, 0.5)
           .to(content, { autoAlpha: 1, y: 0, duration: 0.16, stagger: 0.04, ease: "power2.out" }, 0.44);
 
@@ -97,12 +100,15 @@ export function WordmarkReveal() {
             y="52%"
             textAnchor="middle"
             dominantBaseline="middle"
-            fill="#fff"
+            fill={GREEN}
+            fillOpacity={0}
+            stroke="#fff"
+            strokeWidth={2.5}
             style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "16.5vw", letterSpacing: "-0.05em" }}
           >
             WEBMAVIC
           </text>
-          <circle data-dot fill="var(--accent)" />
+          <circle data-dot fill="#fff" />
         </g>
       </svg>
       <div data-hint className="absolute inset-x-0 bottom-8 flex justify-center">
