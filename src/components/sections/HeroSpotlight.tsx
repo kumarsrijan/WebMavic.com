@@ -5,7 +5,7 @@ import { SystemLabel } from "@/components/ui/SystemLabel";
 import { Clock } from "@/components/ui/Clock";
 import { WordmarkReveal } from "@/components/motion/WordmarkReveal";
 
-/** SPIKE: hero revealed by zooming through a WEBMAVIC cut-out (desktop); plain hero elsewhere. */
+/** Homepage hero: on desktop it is revealed by zooming through a WEBMAVIC cut-out, then the headline rolls to "growth."; plain hero elsewhere. */
 export function HeroSpotlight() {
   return (
     // Wrapper div: GSAP's pin wraps the section in a spacer; keeping that inside a node with no

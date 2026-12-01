@@ -1,19 +1,18 @@
 import { renderToString } from "react-dom/server";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { DarkHero as Hero } from "@/components/sections/DarkHero";
+import { HeroSpotlight as Hero } from "@/components/sections/HeroSpotlight";
 import { Showreel } from "@/components/sections/Showreel";
 import { HeroToReel } from "@/components/motion/HeroToReel";
 
 describe("hero-to-reel scroll", () => {
-  it("marks the hero content and the reel so the scroll effect can find them", () => {
+  it("marks the reel so the scroll effect can find it", () => {
     const html = renderToString(
       <>
         <Hero />
         <Showreel />
       </>,
     );
-    expect(html).toContain("data-hero-fade");
     expect(html).toContain("data-reel-grow");
   });
 
