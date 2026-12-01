@@ -4,9 +4,8 @@ import { gsap, useGSAP } from "@/lib/gsap";
 
 /**
  * Landing overlay for the hero (desktop + motion only; hidden otherwise, so no-JS/phones see the hero).
- * An off-white screen with WEBMAVIC cut out of it: the letters are windows onto the hero behind.
- * Scrolling (pinned) zooms into the centre of the word until the windows swallow the screen and reveal
- * the hero; then the headline's last word rolls through [data-roll] words and lands on the final one.
+ * A black screen with a white WEBMAVIC and the green dot. Scrolling (pinned) zooms into the centre of the
+ * word while the letters fade, so you fly through them onto the black hero; then the headline's last word rolls through [data-roll] words and lands on the final one.
  */
 export function WordmarkReveal() {
   const root = useRef<HTMLDivElement>(null);
@@ -60,6 +59,8 @@ export function WordmarkReveal() {
         tl.to(el.querySelector("[data-hint]"), { autoAlpha: 0, duration: 0.06, ease: "none" }, 0)
           .to(dot, { autoAlpha: 0, duration: 0.08, ease: "none" }, 0.03)
           .to(groups, { scale: 80, duration: 0.5, ease: "expo.in" }, 0.03)
+          // Fade the letters as they grow so the zoom never floods the screen white.
+          .to(text, { opacity: 0, duration: 0.3, ease: "power1.in" }, 0.12)
           .to(el, { autoAlpha: 0, duration: 0.06, ease: "none" }, 0.5)
           .to(content, { autoAlpha: 1, y: 0, duration: 0.16, stagger: 0.04, ease: "power2.out" }, 0.44);
 
@@ -86,33 +87,26 @@ export function WordmarkReveal() {
   );
 
   return (
-    <div ref={root} aria-hidden="true" data-tone="light" className="absolute inset-0 z-20 hidden">
+    <div ref={root} aria-hidden="true" className="absolute inset-0 z-20 hidden">
       <svg className="absolute inset-0 h-full w-full">
-        <defs>
-          <mask id="wm-cutout" maskUnits="userSpaceOnUse">
-            <rect width="100%" height="100%" fill="white" />
-            <g data-zoom>
-              <text
-                data-word
-                x="50%"
-                y="52%"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                fill="black"
-                style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "16.5vw", letterSpacing: "-0.05em" }}
-              >
-                WEBMAVIC
-              </text>
-            </g>
-          </mask>
-        </defs>
-        <rect width="100%" height="100%" fill="var(--bg)" mask="url(#wm-cutout)" />
+        <rect width="100%" height="100%" fill="#000" />
         <g data-zoom>
+          <text
+            data-word
+            x="50%"
+            y="52%"
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fill="#fff"
+            style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "16.5vw", letterSpacing: "-0.05em" }}
+          >
+            WEBMAVIC
+          </text>
           <circle data-dot fill="var(--accent)" />
         </g>
       </svg>
       <div data-hint className="absolute inset-x-0 bottom-8 flex justify-center">
-        <span className="label text-ink/60">Scroll to enter</span>
+        <span className="label text-white/50">Scroll to enter</span>
       </div>
     </div>
   );
