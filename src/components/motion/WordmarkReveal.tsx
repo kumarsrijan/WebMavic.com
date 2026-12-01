@@ -29,8 +29,9 @@ export function WordmarkReveal() {
         const dot = el.querySelector<SVGCircleElement>("[data-dot]")!;
         const groups = el.querySelectorAll("[data-zoom]");
         const content = section.querySelectorAll("[data-reveal]");
+        const bloom = el.querySelector<HTMLElement>("[data-bloom]");
 
-        // Place the dot after the C and aim the zoom at the centre of the word (the M's right stem sits there).
+        // Place the dot after the C and aim the zoom at the centre of the M.
         const layout = () => {
           const box = text.getBBox();
           const r = box.height * 0.09;
@@ -38,7 +39,11 @@ export function WordmarkReveal() {
           dot.setAttribute("cy", String(box.y + box.height * 0.86 - r));
           dot.setAttribute("r", String(r));
           const m = text.getExtentOfChar(3);
-          gsap.set(groups, { svgOrigin: `${m.x + m.width * 0.86} ${m.y + m.height * 0.55}` });
+          // Aim at the centre of the M (the svg has no viewBox, so these are also CSS px on screen).
+          const cx = m.x + m.width / 2;
+          const cy = m.y + m.height * 0.55;
+          gsap.set(groups, { svgOrigin: `${cx} ${cy}` });
+          bloom?.style.setProperty("--bloom-at", `${cx}px ${cy}px`);
         };
         layout();
 
@@ -64,13 +69,18 @@ export function WordmarkReveal() {
             onRefresh: layout,
           },
         });
-        // 1 · Centre zoom through the word.
+        // 1 · Centre zoom through the word. Capped at 14x and the glow is dropped before the letters get
+        // huge: a blur on giant SVG text is what made the end of the zoom stutter.
         tl.to(el.querySelector("[data-hint]"), { autoAlpha: 0, duration: 0.05, ease: "none" }, 0)
           .to(dot, { attr: { fill: GREEN }, autoAlpha: 0, duration: 0.06, ease: "none" }, 0.02)
-          .to(groups, { scale: 80, duration: 0.36, ease: "expo.in" }, 0.02)
-          // The outline turns green and glows as it grows, then fades so the screen never floods.
-          .to(text, { attr: { stroke: GREEN }, filter: GLOW_ON, duration: 0.14, ease: "power1.out" }, 0.02)
-          .to(text, { opacity: 0, duration: 0.18, ease: "power1.in" }, 0.18);
+          .to(groups, { scale: 14, duration: 0.32, ease: "power3.in" }, 0.02)
+          // The outline turns green and glows, the glow lets go, then the letters fade.
+          .to(text, { attr: { stroke: GREEN }, filter: GLOW_ON, duration: 0.1, ease: "power1.out" }, 0.02)
+          .to(text, { filter: GLOW_OFF, duration: 0.08, ease: "power1.in" }, 0.14)
+          .to(text, { opacity: 0, duration: 0.12, ease: "power1.in" }, 0.2)
+          // A soft green light blooms from the centre to cover the end of the zoom, then dies into black.
+          .fromTo(bloom, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1.4, duration: 0.12, ease: "power2.out" }, 0.2)
+          .to(bloom, { autoAlpha: 0, scale: 1.8, duration: 0.1, ease: "power1.in" }, 0.32);
 
         // 2 · On the empty black screen, flash each word in turn under "Engineered for".
         const from = 0.38;
@@ -119,6 +129,11 @@ export function WordmarkReveal() {
           <circle data-dot fill="#fff" />
         </g>
       </svg>
+      <div
+        data-bloom
+        className="pointer-events-none absolute inset-0 opacity-0 will-change-transform"
+        style={{ background: "radial-gradient(circle at var(--bloom-at, 50% 52%), rgb(6 216 137 / 0.38), rgb(6 216 137 / 0.08) 35%, transparent 65%)" }}
+      />
       {/* The words the zoom flashes through; the hero headline itself ends on the last one. */}
       <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
         <span data-flash-lead className="label mb-4 text-white/60">
