@@ -5,11 +5,11 @@ import { SystemLabel } from "@/components/ui/SystemLabel";
 
 /**
  * Full-bleed reel. Rendered as an inset rounded card (CSS clip-path, visible without JS);
- * HeroToReel opens it to full width as it scrolls up on desktop.
+ * Sits on the same black as the hero; HeroToReel zooms it up to full width as it scrolls in on desktop.
  */
 export function Showreel() {
   return (
-    <section aria-label="Showreel" className="pb-24">
+    <section aria-label="Showreel" style={{ background: "#000" }} className="theme-dark pb-24">
       <div data-reel-grow className="reel-card relative overflow-hidden">
         <div data-cursor="play" className="relative aspect-[16/9] w-full bg-[#E6E2D9]">
           <Parallax amount={0.08} className="absolute inset-0">

@@ -6,13 +6,14 @@ import { Showreel } from "@/components/sections/Showreel";
 import { HeroToReel } from "@/components/motion/HeroToReel";
 
 describe("hero-to-reel scroll", () => {
-  it("marks the reel so the scroll effect can find it", () => {
+  it("marks the hero content and the reel so the zoom transition can find them", () => {
     const html = renderToString(
       <>
         <Hero />
         <Showreel />
       </>,
     );
+    expect(html).toContain("data-hero-fade");
     expect(html).toContain("data-reel-grow");
   });
 
