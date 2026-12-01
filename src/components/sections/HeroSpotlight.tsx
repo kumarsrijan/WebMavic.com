@@ -10,9 +10,10 @@ export function HeroSpotlight() {
   return (
     // Wrapper div: GSAP's pin wraps the section in a spacer; keeping that inside a node with no
     // siblings stops it from clashing with React inserting the rest of the page.
-    <div className="bg-dark">
+    <div className="bg-black">
       <section
         aria-labelledby="hero-title"
+        style={{ background: "#000" }}
         className="theme-dark relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-28"
       >
         <WordmarkReveal />
@@ -32,11 +33,11 @@ export function HeroSpotlight() {
             <h1
               id="hero-title"
               aria-label={hero.title}
-              className="col-span-12 text-[clamp(48px,7.6vw,132px)] font-medium leading-[0.92] tracking-[-0.045em] lg:col-span-8"
+              className="col-span-12 text-[clamp(44px,8.6vw,164px)] font-medium leading-[0.92] tracking-[-0.045em] md:whitespace-nowrap"
             >
               {hero.titleLead}{" "}
               {/* Word roll: every word shares one grid cell; only the last is visible without JS. */}
-              <span aria-hidden="true" className="inline-grid overflow-hidden pb-[0.12em] align-bottom">
+              <span aria-hidden="true" className="inline-grid pb-[0.15em] align-baseline [clip-path:inset(0_-0.2em)]">
                 {hero.rollingWords.map((w, i) => {
                   const last = i === hero.rollingWords.length - 1;
                   return (
@@ -47,7 +48,7 @@ export function HeroSpotlight() {
                 })}
               </span>
             </h1>
-            <div className="col-span-12 flex flex-col gap-6 lg:col-span-4">
+            <div className="col-span-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <p className="max-w-[34ch] text-[clamp(17px,1.4vw,21px)] leading-snug text-white/70">
                 {hero.subhead}
               </p>
