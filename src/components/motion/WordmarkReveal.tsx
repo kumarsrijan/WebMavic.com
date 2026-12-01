@@ -86,26 +86,30 @@ export function WordmarkReveal() {
           );
         });
 
-        // 4 · "growth." flies from the centre into its place in the headline while the hero rises in;
-        // the hero is the same black, so the overlay can stay until the word lands, then swap them.
+        // 4 · "growth." flies from the centre into its place in the headline, alone; then "Engineered for"
+        // comes in beside it, then the rest of the hero. The hero is the same black, so the overlay can stay
+        // until the word lands, then the two swap.
         const target = section.querySelector<HTMLElement>("[data-growth]");
-        // Where the headline word will be once its content has risen the last 60px.
+        const titleLead = section.querySelector("[data-title-lead]");
+        const after = section.querySelectorAll("[data-after]");
         const shift = () => {
           const t = target!.getBoundingClientRect();
           const w = word.getBoundingClientRect();
-          return { x: t.left + t.width / 2 - (w.left + w.width / 2), y: t.top - 60 + t.height / 2 - (w.top + w.height / 2) };
+          return { x: t.left + t.width / 2 - (w.left + w.width / 2), y: t.top + t.height / 2 - (w.top + w.height / 2) };
         };
-        // Once resolved, "growth." takes the headline's typeface so the flight ends seamlessly.
-        tl.set(word, { fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.045em" }, "+=0.15");
-        tl.addLabel("out", "+=0.3").to(lead, { autoAlpha: 0, duration: 0.25, ease: "none" }, "out");
-        if (target) {
-          gsap.set(target, { autoAlpha: 0 });
+        tl.addLabel("out", "+=0.45")
+          .to(lead, { autoAlpha: 0, duration: 0.25, ease: "none" }, "out")
+          // The hero is laid out in place but empty, so the flight can aim at the real headline.
+          .set(content, { autoAlpha: 1, y: 0 }, "out")
+          .set([titleLead, ...after, target], { autoAlpha: 0 }, "out");
+        if (target)
           tl.to(
             word,
             {
               x: () => shift().x,
               y: () => shift().y,
-              scale: () => target.getBoundingClientRect().height / word.getBoundingClientRect().height,
+              // Same typeface on both, so the font-size ratio is the exact scale (box heights differ by leading).
+              scale: () => parseFloat(getComputedStyle(target).fontSize) / parseFloat(getComputedStyle(word).fontSize),
               duration: 0.9,
               ease: "power3.inOut",
             },
@@ -113,8 +117,9 @@ export function WordmarkReveal() {
           )
             .set(target, { autoAlpha: 1 })
             .set(word, { autoAlpha: 0 });
-        }
-        tl.to(content, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.06, ease: "power3.inOut" }, "out").set(el, { autoAlpha: 0 });
+        tl.set(el, { autoAlpha: 0 })
+          .fromTo(titleLead, { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "power3.out" }, "+=0.1")
+          .fromTo(after, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }, "-=0.35");
 
         // Any attempt to move on skips to the hero.
         const skip = () => tl.progress(1);
@@ -163,7 +168,7 @@ export function WordmarkReveal() {
         <span data-flash-lead className="label mb-4 text-white/60">
           {hero.titleLead}
         </span>
-        <span data-scramble className="font-mono text-[clamp(56px,11vw,200px)] leading-none tracking-[-0.04em]" />
+        <span data-scramble className="text-[clamp(56px,11vw,200px)] font-medium leading-none tracking-[-0.045em]" />
       </div>
     </div>
   );
