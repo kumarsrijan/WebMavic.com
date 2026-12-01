@@ -86,10 +86,35 @@ export function WordmarkReveal() {
           );
         });
 
-        // 4 · The overlay clears and the hero rises in on "growth.".
-        tl.addLabel("out", "+=0.45")
-          .to(el, { autoAlpha: 0, duration: 0.45, ease: "power1.inOut" }, "out")
-          .to(content, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power3.out" }, "out+=0.05");
+        // 4 · "growth." flies from the centre into its place in the headline while the hero rises in;
+        // the hero is the same black, so the overlay can stay until the word lands, then swap them.
+        const target = section.querySelector<HTMLElement>("[data-growth]");
+        // Where the headline word will be once its content has risen the last 60px.
+        const shift = () => {
+          const t = target!.getBoundingClientRect();
+          const w = word.getBoundingClientRect();
+          return { x: t.left + t.width / 2 - (w.left + w.width / 2), y: t.top - 60 + t.height / 2 - (w.top + w.height / 2) };
+        };
+        // Once resolved, "growth." takes the headline's typeface so the flight ends seamlessly.
+        tl.set(word, { fontFamily: "var(--font-display)", fontWeight: 500, letterSpacing: "-0.045em" }, "+=0.15");
+        tl.addLabel("out", "+=0.3").to(lead, { autoAlpha: 0, duration: 0.25, ease: "none" }, "out");
+        if (target) {
+          gsap.set(target, { autoAlpha: 0 });
+          tl.to(
+            word,
+            {
+              x: () => shift().x,
+              y: () => shift().y,
+              scale: () => target.getBoundingClientRect().height / word.getBoundingClientRect().height,
+              duration: 0.9,
+              ease: "power3.inOut",
+            },
+            "out",
+          )
+            .set(target, { autoAlpha: 1 })
+            .set(word, { autoAlpha: 0 });
+        }
+        tl.to(content, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.06, ease: "power3.inOut" }, "out").set(el, { autoAlpha: 0 });
 
         // Any attempt to move on skips to the hero.
         const skip = () => tl.progress(1);

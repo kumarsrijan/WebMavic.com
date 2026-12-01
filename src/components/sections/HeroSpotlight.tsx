@@ -37,7 +37,7 @@ export function HeroSpotlight() {
               id="hero-title"
               className="col-span-12 text-[clamp(44px,8.6vw,164px)] font-medium leading-[0.92] tracking-[-0.045em] md:whitespace-nowrap"
             >
-              {hero.title}
+              {hero.titleLead} <span data-growth>{hero.rollingWords.at(-1)}</span>
             </h1>
               <div className="col-span-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <p className="max-w-[34ch] text-[clamp(17px,1.4vw,21px)] leading-snug text-white/70">
