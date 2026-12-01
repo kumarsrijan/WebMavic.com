@@ -17,11 +17,10 @@ describe("Hero", () => {
     expect(screen.getByRole("link", { name: /book a call/i })).toHaveAttribute("href", "/contact");
   });
 
-  it("flashes every rolling word but the last on the landing screen; the headline ends on the last", () => {
+  it("has a decorative scramble slot on the intro; the headline ends on the last rolling word", () => {
     const { container } = render(<Hero />);
-    const flashed = [...container.querySelectorAll("[data-flash]")].map((w) => w.textContent);
-    expect(flashed).toEqual(hero.rollingWords.slice(0, -1));
-    expect(container.querySelector("[data-flash]")!.closest("[aria-hidden=true]")).not.toBeNull();
+    expect(container.querySelector("[data-scramble]")!.closest("[aria-hidden=true]")).not.toBeNull();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(`${hero.titleLead} ${hero.rollingWords.at(-1)}`);
   });
+
 });
