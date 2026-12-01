@@ -5,11 +5,9 @@ import { SystemLabel } from "@/components/ui/SystemLabel";
 import { Clock } from "@/components/ui/Clock";
 import { WordmarkReveal } from "@/components/motion/WordmarkReveal";
 
-/** Homepage hero: on desktop it is revealed by zooming through a WEBMAVIC cut-out, the zoom flashes the rolling words, then the headline lands on "growth."; plain hero elsewhere. */
+/** Homepage hero: on desktop a self-playing intro zooms into WEBMAVIC and flashes the rolling words, then the headline lands on "growth."; plain hero elsewhere. */
 export function HeroSpotlight() {
   return (
-    // Wrapper div: GSAP's pin wraps the section in a spacer; keeping that inside a node with no
-    // siblings stops it from clashing with React inserting the rest of the page.
     <div className="bg-black">
       <section
         aria-labelledby="hero-title"
@@ -17,7 +15,7 @@ export function HeroSpotlight() {
         className="theme-dark relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-28"
       >
         <WordmarkReveal />
-        {/* Wrapper HeroToReel zooms away as the reel arrives (kept off the pinned section itself). */}
+        {/* Wrapper HeroToReel zooms away as the reel arrives (kept off the section, which holds the intro overlay). */}
         <div data-hero-fade className="flex flex-1 flex-col justify-between">
           <div data-reveal className="container-x flex justify-between">
             <SystemLabel className="text-white/60">{site.system}</SystemLabel>
