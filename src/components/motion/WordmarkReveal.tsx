@@ -4,17 +4,16 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { hero } from "@/content/site";
 
 /**
- * Self-playing intro over the hero (desktop + motion only; hidden otherwise, so no-JS/phones see the hero).
- * On black, the WEBMAVIC outline draws itself, zooms into the centre of the M (turning green), then one word
- * under "Engineered for" scrambles through speed. / scale. / … / growth. and the hero rises in.
- * It plays by itself after the splash; any scroll, key or touch skips straight to the hero.
+ * Scroll-driven intro over the hero (desktop + motion only; hidden otherwise, so no-JS/phones see the hero).
+ * The hero pins while you scroll: the WEBMAVIC outline draws itself, zooms into the centre of the M (turning
+ * green), one word under "Engineered for" scrambles through speed. / scale. / … / growth., "growth." flies
+ * into the headline, then "Engineered for" and the rest follow. Scrolling back plays it in reverse.
  */
 const GREEN = "#06D889"; // --accent; attr tweens need a literal colour
 // Same shape on both ends so GSAP can interpolate the glow.
 const GLOW_OFF = "drop-shadow(0px 0px 0px rgba(6,216,137,0)) drop-shadow(0px 0px 0px rgba(6,216,137,0))";
 const GLOW_ON = "drop-shadow(0px 0px 4px rgba(6,216,137,0.9)) drop-shadow(0px 0px 14px rgba(6,216,137,0.6))";
 const SCRAMBLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*/<>";
-const SKIP_EVENTS = ["wheel", "touchstart", "keydown"] as const;
 
 export function WordmarkReveal() {
   const root = useRef<HTMLDivElement>(null);
@@ -26,8 +25,6 @@ export function WordmarkReveal() {
       if (!section) return;
       const mm = gsap.matchMedia();
       mm.add("(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
-        // Landing mid-page (reload/back): no intro.
-        if (window.scrollY > window.innerHeight * 0.5) return;
         el.style.display = "block";
         const text = el.querySelector<SVGTextElement>("[data-word]")!;
         const dot = el.querySelector<SVGCircleElement>("[data-dot]")!;
@@ -35,6 +32,8 @@ export function WordmarkReveal() {
         const word = el.querySelector<HTMLElement>("[data-scramble]")!;
         const lead = el.querySelector("[data-flash-lead]");
         const content = section.querySelectorAll("[data-reveal]");
+        const ghost = el.querySelector("[data-ghost]");
+        const hint = el.querySelector("[data-hint]");
 
         // Place the dot after the C; aim the zoom at the centre of the M.
         const box = text.getBBox();
@@ -46,16 +45,29 @@ export function WordmarkReveal() {
         gsap.set(group, { svgOrigin: `${m.x + m.width / 2} ${m.y + m.height * 0.55}` });
 
         gsap.set(content, { autoAlpha: 0, y: 60 });
-        gsap.set(lead, { autoAlpha: 0 });
+        gsap.set([lead, word], { autoAlpha: 0 });
         // Dash longer than any glyph outline so each letter draws from nothing (scaled with the font size).
         const dash = box.height * 5.5;
         gsap.set(text, { strokeDasharray: dash, strokeDashoffset: dash });
         gsap.set(dot, { autoAlpha: 0, scale: 0, transformOrigin: "center" });
         gsap.set(text, { filter: GLOW_OFF });
 
-        const tl = gsap.timeline({ paused: true, onComplete: () => (el.style.display = "none") });
-        // 1 · The outline draws itself and the dot pops in.
-        tl.to(text, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" })
+        const tl = gsap.timeline({
+          // The scrub trails the scroll, so tell the header to re-check what's behind it as we animate.
+          onUpdate: () => window.dispatchEvent(new Event("scroll")),
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "+=400%",
+            pin: true,
+            anticipatePin: 1,
+            scrub: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+        // 1 · The outline draws itself over its faint ghost and the dot pops in.
+        tl.to(hint, { autoAlpha: 0, duration: 0.3, ease: "none" })
+          .to(text, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" }, 0)
           .to(dot, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(3)" }, "-=0.25")
           // 2 · Zoom into the centre of the M; the outline turns green, glows, lets go and fades.
           // Capped at 14x with the glow dropped early: a blur on giant SVG text stutters.
@@ -64,7 +76,8 @@ export function WordmarkReveal() {
           .to(group, { scale: 14, duration: 1.2, ease: "power3.in" }, "zoom")
           .to(text, { attr: { stroke: GREEN }, filter: GLOW_ON, duration: 0.4, ease: "power1.out" }, "zoom")
           .to(text, { filter: GLOW_OFF, duration: 0.3, ease: "power1.in" }, "zoom+=0.45")
-          .to(text, { opacity: 0, duration: 0.45, ease: "power1.in" }, "zoom+=0.7")
+          .to([text, ghost], { opacity: 0, duration: 0.45, ease: "power1.in" }, "zoom+=0.7")
+          .set(word, { autoAlpha: 1 }, "zoom+=1")
           .to(lead, { autoAlpha: 1, duration: 0.3, ease: "none" }, "zoom+=0.9");
 
         // 3 · One word scrambles through every rolling word, resolving letter by letter.
@@ -121,20 +134,7 @@ export function WordmarkReveal() {
           .fromTo(titleLead, { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "power3.out" }, "+=0.1")
           .fromTo(after, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }, "-=0.35");
 
-        // Any attempt to move on skips to the hero.
-        const skip = () => tl.progress(1);
-        SKIP_EVENTS.forEach((e) => window.addEventListener(e, skip, { once: true, passive: true }));
-
-        // Wait for the splash screen if it is running.
-        const html = document.documentElement;
-        const start = () => tl.play();
-        if (html.classList.contains("preload")) html.addEventListener("preloader:done", start, { once: true });
-        else start();
-
         return () => {
-          SKIP_EVENTS.forEach((e) => window.removeEventListener(e, skip));
-          html.removeEventListener("preloader:done", start);
-          tl.kill();
           el.style.display = "";
         };
       });
@@ -147,6 +147,19 @@ export function WordmarkReveal() {
     <div ref={root} aria-hidden="true" className="absolute inset-0 z-20 hidden bg-black">
       <svg className="absolute inset-0 h-full w-full">
         <g data-zoom>
+          <text
+            data-ghost
+            x="50%"
+            y="52%"
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fill="none"
+            stroke="rgb(255 255 255 / 0.14)"
+            strokeWidth={1.5}
+            style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "16.5vw", letterSpacing: "-0.05em" }}
+          >
+            WEBMAVIC
+          </text>
           <text
             data-word
             x="50%"
@@ -169,6 +182,9 @@ export function WordmarkReveal() {
           {hero.titleLead}
         </span>
         <span data-scramble className="text-[clamp(56px,11vw,200px)] font-medium leading-none tracking-[-0.045em]" />
+      </div>
+      <div data-hint className="absolute inset-x-0 bottom-8 flex justify-center">
+        <span className="label text-white/50">Scroll</span>
       </div>
     </div>
   );
