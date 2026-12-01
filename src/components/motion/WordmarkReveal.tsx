@@ -5,9 +5,12 @@ import { gsap, useGSAP } from "@/lib/gsap";
 /**
  * Landing overlay for the hero (desktop + motion only; hidden otherwise, so no-JS/phones see the hero).
  * A black screen with an outlined white WEBMAVIC and a white dot. Scrolling (pinned) zooms into the centre
- * of the word; the outline turns green and fills softly, then fades, so you fly through onto the black hero; then the headline's last word rolls through [data-roll] words and lands on the final one.
+ * of the word; the outline turns green and lights up with a green glow, then fades, so you fly through onto the black hero; then the headline's last word rolls through [data-roll] words and lands on the final one.
  */
 const GREEN = "#06D889"; // --accent; attr tweens need a literal colour
+// Same shape on both ends so GSAP can interpolate the glow.
+const GLOW_OFF = "drop-shadow(0px 0px 0px rgba(6,216,137,0)) drop-shadow(0px 0px 0px rgba(6,216,137,0))";
+const GLOW_ON = "drop-shadow(0px 0px 4px rgba(6,216,137,0.9)) drop-shadow(0px 0px 14px rgba(6,216,137,0.6))";
 
 export function WordmarkReveal() {
   const root = useRef<HTMLDivElement>(null);
@@ -41,6 +44,7 @@ export function WordmarkReveal() {
         gsap.set(content, { autoAlpha: 0, y: 60 });
         // Start the roll on the first word; the rest wait below the line.
         words.forEach((w, i) => gsap.set(w, { autoAlpha: i === 0 ? 1 : 0, yPercent: i === 0 ? 0 : 100 }));
+        gsap.set(text, { filter: GLOW_OFF });
         gsap.from(groups, { scale: 0.92, opacity: 0, duration: 1.2, ease: "expo.out", delay: 0.2 });
 
         const tl = gsap.timeline({
@@ -61,8 +65,8 @@ export function WordmarkReveal() {
         tl.to(el.querySelector("[data-hint]"), { autoAlpha: 0, duration: 0.06, ease: "none" }, 0)
           .to(dot, { attr: { fill: GREEN }, autoAlpha: 0, duration: 0.08, ease: "none" }, 0.03)
           .to(groups, { scale: 80, duration: 0.5, ease: "expo.in" }, 0.03)
-          // The outline turns green and fills softly as it grows, then fades so the screen never floods.
-          .to(text, { attr: { stroke: GREEN, "fill-opacity": 0.35 }, duration: 0.18, ease: "power1.out" }, 0.03)
+          // The outline turns green and glows as it grows, then fades so the screen never floods.
+          .to(text, { attr: { stroke: GREEN }, filter: GLOW_ON, duration: 0.18, ease: "power1.out" }, 0.03)
           .to(text, { opacity: 0, duration: 0.24, ease: "power1.in" }, 0.24)
           .to(el, { autoAlpha: 0, duration: 0.06, ease: "none" }, 0.5)
           .to(content, { autoAlpha: 1, y: 0, duration: 0.16, stagger: 0.04, ease: "power2.out" }, 0.44);
@@ -100,8 +104,7 @@ export function WordmarkReveal() {
             y="52%"
             textAnchor="middle"
             dominantBaseline="middle"
-            fill={GREEN}
-            fillOpacity={0}
+            fill="none"
             stroke="#fff"
             strokeWidth={2.5}
             style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "16.5vw", letterSpacing: "-0.05em" }}
