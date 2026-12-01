@@ -1,11 +1,13 @@
 "use client";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { hero } from "@/content/site";
 
 /**
  * Landing overlay for the hero (desktop + motion only; hidden otherwise, so no-JS/phones see the hero).
  * A black screen with an outlined white WEBMAVIC and a white dot. Scrolling (pinned) zooms into the centre
- * of the word; the outline turns green and lights up with a green glow, then fades, so you fly through onto the black hero; then the headline's last word rolls through [data-roll] words and lands on the final one.
+ * of the word; the outline turns green and glows, then fades. On the empty black screen that follows, the
+ * rolling words flash one by one ("Engineered for speed. / scale. / …"), then the hero rises in on "growth.".
  */
 const GREEN = "#06D889"; // --accent; attr tweens need a literal colour
 // Same shape on both ends so GSAP can interpolate the glow.
@@ -40,10 +42,11 @@ export function WordmarkReveal() {
         };
         layout();
 
-        const words = gsap.utils.toArray<HTMLElement>("[data-roll]", section);
+        const words = gsap.utils.toArray<HTMLElement>("[data-flash]", el);
+        const lead = el.querySelector("[data-flash-lead]");
         gsap.set(content, { autoAlpha: 0, y: 60 });
-        // Start the roll on the first word; the rest wait below the line.
-        words.forEach((w, i) => gsap.set(w, { autoAlpha: i === 0 ? 1 : 0, yPercent: i === 0 ? 0 : 100 }));
+        gsap.set(words, { autoAlpha: 0, yPercent: 60 });
+        gsap.set(lead, { autoAlpha: 0 });
         gsap.set(text, { filter: GLOW_OFF });
         gsap.from(groups, { scale: 0.92, opacity: 0, duration: 1.2, ease: "expo.out", delay: 0.2 });
 
@@ -61,28 +64,30 @@ export function WordmarkReveal() {
             onRefresh: layout,
           },
         });
-        // 1 · Centre zoom through the word, revealing the hero.
-        tl.to(el.querySelector("[data-hint]"), { autoAlpha: 0, duration: 0.06, ease: "none" }, 0)
-          .to(dot, { attr: { fill: GREEN }, autoAlpha: 0, duration: 0.08, ease: "none" }, 0.03)
-          .to(groups, { scale: 80, duration: 0.5, ease: "expo.in" }, 0.03)
+        // 1 · Centre zoom through the word.
+        tl.to(el.querySelector("[data-hint]"), { autoAlpha: 0, duration: 0.05, ease: "none" }, 0)
+          .to(dot, { attr: { fill: GREEN }, autoAlpha: 0, duration: 0.06, ease: "none" }, 0.02)
+          .to(groups, { scale: 80, duration: 0.36, ease: "expo.in" }, 0.02)
           // The outline turns green and glows as it grows, then fades so the screen never floods.
-          .to(text, { attr: { stroke: GREEN }, filter: GLOW_ON, duration: 0.18, ease: "power1.out" }, 0.03)
-          .to(text, { opacity: 0, duration: 0.24, ease: "power1.in" }, 0.24)
-          .to(el, { autoAlpha: 0, duration: 0.06, ease: "none" }, 0.5)
-          .to(content, { autoAlpha: 1, y: 0, duration: 0.16, stagger: 0.04, ease: "power2.out" }, 0.44);
+          .to(text, { attr: { stroke: GREEN }, filter: GLOW_ON, duration: 0.14, ease: "power1.out" }, 0.02)
+          .to(text, { opacity: 0, duration: 0.18, ease: "power1.in" }, 0.18);
 
-        // 2 · Word roll: each word slides up and out as the next rises in; ends on the last word.
-        const step = 0.34 / Math.max(words.length - 1, 1);
-        words.slice(1).forEach((w, i) => {
-          const at = 0.64 + i * step;
-          tl.to(words[i], { yPercent: -100, autoAlpha: 0, duration: step * 0.8, ease: "power3.inOut" }, at).to(
+        // 2 · On the empty black screen, flash each word in turn under "Engineered for".
+        const from = 0.38;
+        const step = 0.44 / Math.max(words.length, 1);
+        tl.to(lead, { autoAlpha: 1, duration: 0.04, ease: "none" }, from);
+        words.forEach((w, i) => {
+          const at = from + i * step;
+          tl.to(w, { autoAlpha: 1, yPercent: 0, duration: step * 0.4, ease: "power3.out" }, at).to(
             w,
-            { yPercent: 0, autoAlpha: 1, duration: step * 0.8, ease: "power3.inOut" },
-            at,
+            { autoAlpha: 0, yPercent: -60, duration: step * 0.4, ease: "power3.in" },
+            at + step * 0.6,
           );
         });
-        // The final word turns white as it locks in.
-        tl.to(words[words.length - 1], { color: "#fff", duration: 0.04, ease: "none" }, 0.98);
+
+        // 3 · The overlay clears and the hero rises in, landing on "growth.".
+        tl.to(el, { autoAlpha: 0, duration: 0.05, ease: "none" }, from + words.length * step)
+          .to(content, { autoAlpha: 1, y: 0, duration: 0.12, stagger: 0.03, ease: "power2.out" }, from + words.length * step);
 
         return () => {
           el.style.display = "";
@@ -114,6 +119,23 @@ export function WordmarkReveal() {
           <circle data-dot fill="#fff" />
         </g>
       </svg>
+      {/* The words the zoom flashes through; the hero headline itself ends on the last one. */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
+        <span data-flash-lead className="label mb-4 text-white/60">
+          {hero.titleLead}
+        </span>
+        <span className="grid">
+          {hero.rollingWords.slice(0, -1).map((w) => (
+            <span
+              key={w}
+              data-flash
+              className="[grid-area:1/1] text-center text-[clamp(64px,13vw,240px)] font-medium leading-none tracking-[-0.045em]"
+            >
+              {w}
+            </span>
+          ))}
+        </span>
+      </div>
       <div data-hint className="absolute inset-x-0 bottom-8 flex justify-center">
         <span className="label text-white/50">Scroll to enter</span>
       </div>

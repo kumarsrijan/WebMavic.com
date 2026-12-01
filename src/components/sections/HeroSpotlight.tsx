@@ -5,7 +5,7 @@ import { SystemLabel } from "@/components/ui/SystemLabel";
 import { Clock } from "@/components/ui/Clock";
 import { WordmarkReveal } from "@/components/motion/WordmarkReveal";
 
-/** Homepage hero: on desktop it is revealed by zooming through a WEBMAVIC cut-out, then the headline rolls to "growth."; plain hero elsewhere. */
+/** Homepage hero: on desktop it is revealed by zooming through a WEBMAVIC cut-out, the zoom flashes the rolling words, then the headline lands on "growth."; plain hero elsewhere. */
 export function HeroSpotlight() {
   return (
     // Wrapper div: GSAP's pin wraps the section in a spacer; keeping that inside a node with no
@@ -36,30 +36,11 @@ export function HeroSpotlight() {
             </SystemLabel>
             <div className="grid-12 items-end gap-y-10">
               <h1
-                id="hero-title"
-                aria-label={hero.title}
-                className="col-span-12 text-[clamp(44px,8.6vw,164px)] font-medium leading-[0.92] tracking-[-0.045em] md:whitespace-nowrap"
-              >
-                {hero.titleLead}{" "}
-                {/* Word roll: every word shares one grid cell; only the last is visible without JS. */}
-                <span
-                  aria-hidden="true"
-                  className="inline-grid pb-[0.15em] align-baseline [clip-path:inset(0_-0.2em)]"
-                >
-                  {hero.rollingWords.map((w, i) => {
-                    const last = i === hero.rollingWords.length - 1;
-                    return (
-                      <span
-                        key={w}
-                        data-roll
-                        className={`[grid-area:1/1] ${last ? "text-white" : "invisible text-accent"}`}
-                      >
-                        {w}
-                      </span>
-                    );
-                  })}
-                </span>
-              </h1>
+              id="hero-title"
+              className="col-span-12 text-[clamp(44px,8.6vw,164px)] font-medium leading-[0.92] tracking-[-0.045em] md:whitespace-nowrap"
+            >
+              {hero.title}
+            </h1>
               <div className="col-span-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <p className="max-w-[34ch] text-[clamp(17px,1.4vw,21px)] leading-snug text-white/70">
                   {hero.subhead}
