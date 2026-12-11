@@ -59,7 +59,7 @@ export function SolutionsStack({ showHeading = true }: { showHeading?: boolean }
               <h3 className="mt-6 max-w-[12ch] text-[clamp(44px,min(7.5vw,10svh),132px)] font-medium leading-[0.92] tracking-[-0.045em]">{c.title}.</h3>
 
               <div className="mt-6 grid-12 items-end gap-y-8">
-                <div className="col-span-12 md:col-span-7">
+                <div className="col-span-12 md:col-span-6">
                   <p className="text-[clamp(22px,2.4vw,36px)] font-medium leading-tight tracking-[-0.03em]">{c.tagline}</p>
                   <p className={`mt-4 max-w-[48ch] ${BODY[tone]}`}>{c.text}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -77,8 +77,8 @@ export function SolutionsStack({ showHeading = true }: { showHeading?: boolean }
                     </Link>
                   </div>
                 </div>
-                <div className="relative col-span-12 hidden aspect-[16/10] overflow-hidden rounded-[10px] md:col-span-4 md:col-start-9 md:block">
-                  <Media src={c.image} alt="" fill sizes="30vw" className="object-cover" />
+                <div className="relative col-span-12 hidden aspect-[16/10] overflow-hidden rounded-[10px] md:col-span-6 md:col-start-7 md:block lg:col-span-5 lg:col-start-8">
+                  <Media src={c.image} alt="" fill sizes="(min-width: 1024px) 42vw, 50vw" className="object-cover" />
                 </div>
               </div>
             </li>
