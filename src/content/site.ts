@@ -57,9 +57,9 @@ export const hero = {
 
 export const showreel = {
   poster: "/images/showreel-poster.png",
-  /** Drop a looping reel at public/images/showreel.mp4 and set this to its path. */
-  video: undefined as string | undefined,
-  label: "Products and client work, in motion.",
+  /** Narrated intro film. Autoplays muted; the reel has a Sound on button. */
+  video: "/images/showreel.mp4" as string | undefined,
+  label: "How WebMavic works with its clients, from discovery to launch and beyond.",
 };
 
 export const intro = {
