@@ -13,9 +13,8 @@ const legacy = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  async redirects() {
-    return legacy.map(([source, destination]) => ({ source, destination, permanent: true }));
-  },
+  output: "export",
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

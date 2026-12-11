@@ -15,8 +15,8 @@ import { projects } from "@/content/site";
 import type { Project } from "@/content/types";
 
 describe("/work/[slug]", () => {
-  it("prerenders exactly the three projects", () => {
-    expect(generateStaticParams()).toEqual([{ slug: "vistadrone" }, { slug: "edmavic" }, { slug: "cdc" }]);
+  it("prerenders exactly the five projects", () => {
+    expect(generateStaticParams()).toEqual([{ slug: "vistadrone" }, { slug: "bit-mesra-rpto" }, { slug: "bit-tbif" }, { slug: "edmavic" }, { slug: "cdc" }]);
   });
 
   it("sends unknown slugs to the 404 page", () => {
@@ -37,10 +37,10 @@ describe("/work/[slug]", () => {
 });
 
 describe("/work", () => {
-  it("lists all three projects with no filter while categories are thin", () => {
+  it("lists all five projects with a category filter", () => {
     render(<WorkPage />);
-    expect(screen.getAllByRole("article")).toHaveLength(3);
-    expect(screen.queryByRole("group", { name: /filter/i })).toBeNull();
+    expect(screen.getAllByRole("article")).toHaveLength(5);
+    expect(screen.getByRole("group", { name: /filter/i })).toBeTruthy();
   });
 
   it("shows the filter once two categories each have two projects", () => {

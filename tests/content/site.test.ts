@@ -15,8 +15,8 @@ function collectStrings(value: unknown, out: string[] = []): string[] {
 const allStrings = collectStrings(content);
 
 describe("site content", () => {
-  it("has exactly the three real projects, with unique slugs", () => {
-    expect(projects.map((p) => p.slug)).toEqual(["vistadrone", "edmavic", "cdc"]);
+  it("has exactly the five real projects, with unique slugs", () => {
+    expect(projects.map((p) => p.slug)).toEqual(["vistadrone", "bit-mesra-rpto", "bit-tbif", "edmavic", "cdc"]);
   });
 
   it("never states a numeric result unless it is a known real fact", () => {

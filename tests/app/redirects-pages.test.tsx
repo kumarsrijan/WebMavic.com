@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import nextConfig from "../../next.config.mjs";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -21,10 +22,10 @@ const EXPECTED = [
 ];
 
 describe("legacy redirects", () => {
-  it("permanently redirects every old route", async () => {
-    const redirects = await nextConfig.redirects!();
+  it("permanently redirects every old route (Cloudflare _redirects)", () => {
+    const lines = readFileSync(resolve(__dirname, "../../public/_redirects"), "utf8").split("\n");
     for (const [source, destination] of EXPECTED) {
-      expect(redirects).toContainEqual({ source, destination, permanent: true });
+      expect(lines).toContain(`${source} ${destination} 301`);
     }
   });
 });

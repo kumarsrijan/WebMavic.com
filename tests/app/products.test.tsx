@@ -41,7 +41,7 @@ describe("CDC live demo link", () => {
   it("opens the public demo safely in a new tab", () => {
     render(<CdcPage />);
     const link = screen.getByRole("link", { name: /try the live demo/i });
-    expect(link).toHaveAttribute("href", "https://cdc-placement.vercel.app/login");
+    expect(link).toHaveAttribute("href", "https://cdc.webmavic.com/login");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link.getAttribute("rel")).toContain("noopener");
   });
