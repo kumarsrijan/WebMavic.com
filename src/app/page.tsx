@@ -10,7 +10,6 @@ import { Stats } from "@/components/sections/Stats";
 import { Phases } from "@/components/sections/Phases";
 import { SolutionsStack } from "@/components/sections/SolutionsStack";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { Team } from "@/components/sections/Team";
 import { FinalCta } from "@/components/sections/FinalCta";
 
 export const metadata: Metadata = {
@@ -33,7 +32,6 @@ export default function HomePage() {
       <Phases />
       <SolutionsStack />
       <Testimonials />
-      <Team />
       <FinalCta />
     </>
   );

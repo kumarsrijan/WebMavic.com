@@ -81,7 +81,6 @@ export type Testimonial = {
   reactions: { emoji: string; label: string }[];
 };
 
-export type Member = { name: string; role: string; avatar: string; line: string; funFact?: string };
 
 export type MarqueeItem = { name: string; logo?: string };
 

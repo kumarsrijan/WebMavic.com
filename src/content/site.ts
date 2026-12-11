@@ -7,7 +7,6 @@ import type {
   Cta,
   Faq,
   MarqueeItem,
-  Member,
   NavItem,
   Partnership,
   Phase,
@@ -33,7 +32,6 @@ export const site = {
   system: "WEBMAVIC / SYSTEM V2.0",
   /** Year founded. Leave undefined until confirmed; the EST. label hides itself. */
   established: undefined as number | undefined,
-  credential: "Built by engineers",
   socials: [] as Social[],
 };
 
@@ -57,9 +55,9 @@ export const hero = {
 
 export const showreel = {
   poster: "/images/showreel-poster.png",
-  /** Narrated intro film. Autoplays muted; the reel has a Sound on button. */
-  video: "/images/showreel.mp4" as string | undefined,
-  label: "How WebMavic works with its clients, from discovery to launch and beyond.",
+  /** Set to a looping reel path (e.g. /images/showreel.mp4) to show video; ReelVideo adds a Sound on button. */
+  video: undefined as string | undefined,
+  label: "Products and client work, in motion.",
 };
 
 export const intro = {
@@ -522,13 +520,17 @@ export const testimonials: Testimonial[] = [
       { emoji: "👏", label: "clap" },
     ],
   },
-];
-
-export const team: Member[] = [
-  { name: "Kumar Srijan", role: "Founder", avatar: "/images/srijan.jpg", line: "Runs the studio and every client relationship." },
-  { name: "Ashish Anand", role: "Design Lead", avatar: "/images/ashish.jpg", line: "Owns how everything we ship looks and feels." },
-  { name: "Rakshit Raj", role: "Tech Lead", avatar: "/images/rakshit.jpg", line: "Owns architecture and engineering quality." },
-  { name: "Aquib Alam", role: "Developer", avatar: "/images/akib.jpg", line: "Builds the features that ship every week." },
+  {
+    author: "Mr. Abhay Kumar",
+    role: "Head, BIT Mesra RPTO",
+    avatar: "/images/testis-abhay.png",
+    quote:
+      "WebMavic built the website for our Remote Pilot Training Organisation and the tools we use to run it. They took the time to understand how our training works, and the result explains our drone courses clearly and makes applying simple. The team was responsive, kept to what they promised and was always easy to reach. We are happy to recommend WebMavic.",
+    reactions: [
+      { emoji: "🙌", label: "raised hands" },
+      { emoji: "💯", label: "hundred" },
+    ],
+  },
 ];
 
 export const about = {

@@ -6,7 +6,7 @@ const legacy = [
   ["/graphic-design", "/services#brand"],
   ["/copywriting", "/services"],
   ["/seo", "/services"],
-  ["/team", "/about#team"],
+  ["/team", "/about"],
   ["/faq", "/contact#faq"],
 ];
 

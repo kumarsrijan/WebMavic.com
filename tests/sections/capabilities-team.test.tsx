@@ -2,9 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { Capabilities } from "@/components/sections/Capabilities";
-import { Team } from "@/components/sections/Team";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { capabilities, team, testimonials } from "@/content/site";
+import { capabilities, testimonials } from "@/content/site";
 
 describe("Capabilities", () => {
   it("renders one row per capability, anchored by id, grouped BUILD / BRAND / GROW", () => {
@@ -27,14 +26,6 @@ describe("Capabilities", () => {
   it("starts fully expanded in the full variant", () => {
     render(<Capabilities variant="full" />);
     for (const b of screen.getAllByRole("button")) expect(b).toHaveAttribute("aria-expanded", "true");
-  });
-});
-
-describe("Team", () => {
-  it("shows all four members and no fun facts when none are set", () => {
-    const { container } = render(<Team />);
-    for (const m of team) expect(screen.getByText(m.name)).toBeInTheDocument();
-    expect(container.querySelector("[data-funfact]")).toBeNull();
   });
 });
 

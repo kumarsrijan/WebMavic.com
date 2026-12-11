@@ -4,7 +4,6 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { SystemLabel } from "@/components/ui/SystemLabel";
 import { Intro } from "@/components/sections/Intro";
 import { Stats } from "@/components/sections/Stats";
-import { Team } from "@/components/sections/Team";
 import { Phases } from "@/components/sections/Phases";
 
 export const metadata: Metadata = {
@@ -26,7 +25,6 @@ export default function AboutPage() {
       </section>
       <Intro />
       <Stats />
-      <Team id="team" />
       <Phases />
     </>
   );

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as content from "@/content/site";
-import { capabilities, phases, projects, stats, team, testimonials } from "@/content/site";
+import { capabilities, phases, projects, stats, testimonials } from "@/content/site";
 
 const RESULT_ALLOWLIST = ["Partner since March 2024"];
 
@@ -44,10 +44,8 @@ describe("site content", () => {
     for (const s of stats) expect(typeof s.placeholder).toBe("boolean");
   });
 
-  it("carries the real team and testimonials, no invented fun facts", () => {
-    expect(team.map((m) => m.name)).toEqual(["Kumar Srijan", "Ashish Anand", "Rakshit Raj", "Aquib Alam"]);
-    expect(team.every((m) => m.funFact === undefined)).toBe(true);
-    expect(testimonials).toHaveLength(3);
+  it("carries the four client testimonials", () => {
+    expect(testimonials.map((t) => t.author)).toEqual(["S Shrivastav", "Abhinav", "Pranav Sharma", "Mr. Abhay Kumar"]);
   });
 
   it("only references images that exist under /images or /placeholder", () => {

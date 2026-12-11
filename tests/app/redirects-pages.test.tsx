@@ -17,7 +17,7 @@ const EXPECTED = [
   ["/graphic-design", "/services#brand"],
   ["/copywriting", "/services"],
   ["/seo", "/services"],
-  ["/team", "/about#team"],
+  ["/team", "/about"],
   ["/faq", "/contact#faq"],
 ];
 
@@ -39,10 +39,10 @@ describe("pages", () => {
     }
   });
 
-  it("about has one h1 and the team anchor", () => {
+  it("about has one h1 and no team section", () => {
     const { container } = render(<AboutPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(container.querySelector("#team")).not.toBeNull();
+    expect(container.querySelector("#team")).toBeNull();
   });
 
   it("contact has one h1, a form and every FAQ under #faq", () => {
