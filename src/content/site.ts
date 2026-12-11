@@ -275,25 +275,25 @@ export const phases: Phase[] = [
     n: "01",
     title: "Discover",
     text: "We learn the business before we touch the pixels. Goals, users, constraints — written down and agreed.",
-    image: "/images/process-discover.png",
+    image: "/images/phase-discover.png",
   },
   {
     n: "02",
     title: "Design",
     text: "Structure first, then style. You see real screens early and often, not a big reveal at the end.",
-    image: "/images/process-design.png",
+    image: "/images/phase-design.png",
   },
   {
     n: "03",
     title: "Engineer",
     text: "Modern, tested code built to last. Fast pages, clean handover, no glitches waiting in production.",
-    image: "/images/process-engineer.png",
+    image: "/images/phase-engineer.png",
   },
   {
     n: "04",
     title: "Launch & Grow",
     text: "We ship, measure and improve. Most of our clients stay with us long after launch.",
-    image: "/images/process-launch.png",
+    image: "/images/phase-launch.png",
   },
 ];
 
@@ -444,22 +444,22 @@ export const workingWithUs: { title: string; lead: string; items: Principle[] } 
     {
       title: "Engineers on every project.",
       text: "The people you talk to are the people who build. No hand-offs, no lost context, no account managers in between.",
-      image: "/images/working-engineers.png",
+      image: "/images/work-engineers.png",
     },
     {
       title: "AI-accelerated, human-checked.",
       text: "AI helps us move faster and test more. Every line that ships is still reviewed by an engineer who owns it.",
-      image: "/images/working-ai.png",
+      image: "/images/work-ai.png",
     },
     {
       title: "You own everything.",
       text: "Code, designs and data are yours from day one. Full rights on handover, no lock-in, no surprises.",
-      image: "/images/working-ownership.png",
+      image: "/images/work-ownership.png",
     },
     {
       title: "Measured by results.",
       text: "We agree what success looks like before we start, then report against it — not against hours spent.",
-      image: "/images/working-results.png",
+      image: "/images/work-results.png",
     },
   ],
 };
