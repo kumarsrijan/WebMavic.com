@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   description: site.description,
   openGraph: { type: "website", siteName: site.name, locale: "en_IN", url: site.url },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon.png", type: "image/png", sizes: "512x512" }], apple: "/apple-touch-icon.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
