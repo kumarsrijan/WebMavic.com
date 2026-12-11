@@ -112,7 +112,7 @@ export default function SolutionPage({ params }: Params) {
           <StaggerIn className="grid-12 gap-y-16" y={60}>
             {shipped.map((p) => (
               <div key={p.slug} className="col-span-12 md:col-span-6">
-                <WorkCard project={p} size="md" />
+                <WorkCard project={p} />
               </div>
             ))}
           </StaggerIn>

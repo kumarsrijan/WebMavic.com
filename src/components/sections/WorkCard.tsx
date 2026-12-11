@@ -4,16 +4,16 @@ import { Media } from "@/components/ui/Media";
 import { Tag } from "@/components/ui/Tag";
 
 /** Case block: desktop + mobile mockups, tags, name, one-line result. */
-export function WorkCard({ project, size = "lg" }: { project: Project; size?: "lg" | "md" }) {
+export function WorkCard({ project }: { project: Project }) {
   return (
     <article className="group">
       <Link href={`/work/${project.slug}`} data-cursor="view" className="block" tabIndex={-1} aria-hidden>
-        <div className={`relative overflow-hidden rounded-[var(--radius-media)] bg-[#E6E2D9] ${size === "lg" ? "aspect-[16/10]" : "aspect-[16/10]"}`}>
+        <div className={`relative overflow-hidden rounded-[var(--radius-media)] bg-[#E6E2D9] aspect-[16/10]`}>
           <Media
             src={project.desktopImage}
             alt={`${project.name} on desktop`}
             fill
-            sizes="(min-width: 768px) 66vw, 100vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover object-top transition-transform duration-[600ms] ease-snappy group-hover:scale-105"
           />
           <div className="absolute bottom-[6%] right-[5%] w-[18%] min-w-[72px] overflow-hidden rounded-[10px] shadow-2xl ring-1 ring-black/10">
@@ -30,14 +30,14 @@ export function WorkCard({ project, size = "lg" }: { project: Project; size?: "l
           </ul>
         </div>
       </Link>
-      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+      <div className="mt-5">
         <h3 className="text-[clamp(24px,2.4vw,36px)] font-semibold tracking-[-0.03em]">{project.name}</h3>
         {project.result ? (
-          <p data-result className="font-medium text-accent-strong">
+          <p data-result className="mt-2 min-h-6 font-medium text-accent-strong">
             {project.result}
           </p>
         ) : (
-          <p className="label text-muted">{project.tags.join(" · ")}</p>
+          <p className="label mt-2 min-h-6 text-muted">{project.tags.join(" · ")}</p>
         )}
       </div>
       <Link href={`/work/${project.slug}`} className="label mt-3 inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">

@@ -29,11 +29,9 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
           ))}
         </div>
       )}
-      <div className="grid-12 gap-y-20">
-        {visible.map((p, i) => (
-          <div key={p.slug} className={`col-span-12 md:col-span-6 ${i % 2 ? "md:mt-32" : ""}`}>
-            <WorkCard project={p} size="md" />
-          </div>
+      <div className="grid grid-cols-1 gap-x-[var(--gutter)] gap-y-16 md:grid-cols-2">
+        {visible.map((p) => (
+          <WorkCard key={p.slug} project={p} />
         ))}
       </div>
     </>

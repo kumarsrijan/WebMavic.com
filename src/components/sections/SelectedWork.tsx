@@ -4,7 +4,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WorkCard } from "./WorkCard";
 
 export function SelectedWork() {
-  const [first, ...rest] = projects;
   return (
     <section id="work" aria-labelledby="work-title" className="container-x scroll-mt-24 py-[clamp(96px,12vw,180px)]">
       <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
@@ -13,14 +12,9 @@ export function SelectedWork() {
           All work →
         </Link>
       </div>
-      <div className="grid-12 gap-y-20">
-        <div className="col-span-12">
-          <WorkCard project={first} />
-        </div>
-        {rest.map((p, i) => (
-          <div key={p.slug} className={`col-span-12 md:col-span-6 ${i % 2 ? "md:mt-32" : ""}`}>
-            <WorkCard project={p} size="md" />
-          </div>
+      <div className="grid grid-cols-1 gap-x-[var(--gutter)] gap-y-16 md:grid-cols-2">
+        {projects.slice(0, 4).map((p) => (
+          <WorkCard key={p.slug} project={p} />
         ))}
       </div>
     </section>
