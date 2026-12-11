@@ -13,7 +13,8 @@ const legacy = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  output: "export",
+  // Static export for Cloudflare; `next dev` stays a normal dev server.
+  ...(process.env.NODE_ENV === "production" ? { output: "export" } : {}),
   images: { unoptimized: true },
 };
 

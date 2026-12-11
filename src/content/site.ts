@@ -1,6 +1,6 @@
 /**
  * All editable site content lives here. Change text, projects, stats and people in this file only.
- * Images: /images/* are real; /placeholder/* are stand-ins listed in public/placeholder/README.md.
+ * Images: /images/* are real project screenshots and product designs.
  */
 import type {
   Capability,
@@ -56,8 +56,8 @@ export const hero = {
 };
 
 export const showreel = {
-  poster: "/placeholder/showreel-poster.svg",
-  /** Drop a looping reel at public/placeholder/showreel.mp4 and set this to its path. */
+  poster: "/images/showreel-poster.png",
+  /** Drop a looping reel at public/images/showreel.mp4 and set this to its path. */
   video: undefined as string | undefined,
   label: "Products and client work, in motion.",
 };
@@ -187,8 +187,8 @@ export const projects: Project[] = [
     tags: ["Product", "Web app"],
     summary: "Placement readiness, kept as a record — not a guess. Drives, eligibility, training and interviews in one system.",
     liveUrl: "https://cdc.webmavic.com/",
-    desktopImage: "/placeholder/cdc-dashboard.png",
-    mobileImage: "/placeholder/cdc-mobile.svg",
+    desktopImage: "/images/cdc-dashboard.png",
+    mobileImage: "/images/cdc-mobile.png",
     body: [
       {
         heading: "The problem.",
@@ -260,7 +260,7 @@ export const products: Product[] = [
       "Company Results", "Training", "Attendance", "Mock Interviews", "Resume & ATS", "Alumni", "Reports", "Analytics",
     ],
     demoUrl: "https://cdc.webmavic.com/login",
-    screenshot: "/placeholder/cdc-dashboard.png",
+    screenshot: "/images/cdc-dashboard.png",
     screenshotAlt: "CDC Platform admin command center with student, drive and offer counts and the placement funnel",
   },
 ];
@@ -277,25 +277,25 @@ export const phases: Phase[] = [
     n: "01",
     title: "Discover",
     text: "We learn the business before we touch the pixels. Goals, users, constraints — written down and agreed.",
-    image: "/placeholder/phase-01-discover.svg",
+    image: "/images/process-discover.png",
   },
   {
     n: "02",
     title: "Design",
     text: "Structure first, then style. You see real screens early and often, not a big reveal at the end.",
-    image: "/placeholder/phase-02-design.svg",
+    image: "/images/process-design.png",
   },
   {
     n: "03",
     title: "Engineer",
     text: "Modern, tested code built to last. Fast pages, clean handover, no glitches waiting in production.",
-    image: "/placeholder/phase-03-engineer.svg",
+    image: "/images/process-engineer.png",
   },
   {
     n: "04",
     title: "Launch & Grow",
     text: "We ship, measure and improve. Most of our clients stay with us long after launch.",
-    image: "/placeholder/phase-04-launch.svg",
+    image: "/images/process-launch.png",
   },
 ];
 
@@ -311,7 +311,7 @@ export const capabilities: Capability[] = [
     tagline: "Brands with a clear point of view.",
     text: "Positioning, identity and a visual system that make you recognisable — designed to work on a website, an app and a business card alike.",
     includes: ["Brand strategy", "Identity & logo", "Design systems"],
-    image: "/placeholder/capability-brand.svg",
+    image: "/images/solution-brand.png",
     detail: {
       payback: {
         lead: "A brand that's easy to recognise and hard to forget.",
@@ -338,7 +338,7 @@ export const capabilities: Capability[] = [
     tagline: "From first sketch to shipped software.",
     text: "Web apps, mobile apps and SaaS platforms, engineered to scale. It's how we built EdMavic and CDC Platform — and how we'll build yours.",
     includes: ["Web apps", "Android & iOS", "SaaS platforms"],
-    image: "/placeholder/capability-products.svg",
+    image: "/images/solution-products.png",
     detail: {
       payback: {
         lead: "Software that ships — and keeps working after launch.",
@@ -365,7 +365,7 @@ export const capabilities: Capability[] = [
     tagline: "Sites and stores that sell around the clock.",
     text: "Fast, good-looking websites and online stores on modern tech — easy for your team to update, without the technical glitches.",
     includes: ["Business websites", "E-commerce", "CMS & hosting"],
-    image: "/placeholder/capability-websites.svg",
+    image: "/images/solution-websites.png",
     detail: {
       payback: {
         lead: "A website that brings in business, not just visitors.",
@@ -392,7 +392,7 @@ export const capabilities: Capability[] = [
     tagline: "Every touchpoint, thought through.",
     text: "We map the journey end to end, so customers find what they need, finish what they start and come back.",
     includes: ["UX research", "Journey design", "Accessibility"],
-    image: "/placeholder/capability-experience.svg",
+    image: "/images/solution-experience.png",
     detail: {
       payback: {
         lead: "Customers who find what they need — and come back.",
@@ -419,7 +419,7 @@ export const capabilities: Capability[] = [
     tagline: "AI that does real work for your team.",
     text: "We find where AI genuinely saves time or makes money, then build it in — assistants, automations and AI features inside your products, with your data staying yours.",
     includes: ["AI assistants", "Workflow automation", "AI product features"],
-    image: "/placeholder/capability-ai.svg",
+    image: "/images/solution-ai.png",
     detail: {
       payback: {
         lead: "AI that saves real hours and real money.",
@@ -446,22 +446,22 @@ export const workingWithUs: { title: string; lead: string; items: Principle[] } 
     {
       title: "Engineers on every project.",
       text: "The people you talk to are the people who build. No hand-offs, no lost context, no account managers in between.",
-      image: "/placeholder/working-01.svg",
+      image: "/images/working-engineers.png",
     },
     {
       title: "AI-accelerated, human-checked.",
       text: "AI helps us move faster and test more. Every line that ships is still reviewed by an engineer who owns it.",
-      image: "/placeholder/working-02.svg",
+      image: "/images/working-ai.png",
     },
     {
       title: "You own everything.",
       text: "Code, designs and data are yours from day one. Full rights on handover, no lock-in, no surprises.",
-      image: "/placeholder/working-03.svg",
+      image: "/images/working-ownership.png",
     },
     {
       title: "Measured by results.",
       text: "We agree what success looks like before we start, then report against it — not against hours spent.",
-      image: "/placeholder/working-04.svg",
+      image: "/images/working-results.png",
     },
   ],
 };
