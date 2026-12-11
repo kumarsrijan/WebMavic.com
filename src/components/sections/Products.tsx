@@ -42,7 +42,7 @@ function ProductBento({ product, flip }: { product: Product; flip: boolean }) {
             Request a demo<span className="sr-only"> of {product.name}</span>
           </Button>
         </div>
-        <ClipReveal className="relative mx-6 mb-6 aspect-[16/9] overflow-hidden rounded-[10px]">
+        <ClipReveal className="relative mx-6 mb-6 aspect-[16/10] overflow-hidden rounded-[10px]">
           <Media src={product.screenshot} alt={product.screenshotAlt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover object-left-top" />
         </ClipReveal>
       </div>

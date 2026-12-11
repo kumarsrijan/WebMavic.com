@@ -48,7 +48,7 @@ export function Solutions({ showHeading = true }: { showHeading?: boolean }) {
                 </span>
               </div>
 
-              <div className="relative my-6 aspect-[16/9] overflow-hidden rounded-[10px]">
+              <div className="relative my-6 aspect-[16/10] overflow-hidden rounded-[10px]">
                 <Media
                   src={c.image}
                   alt=""

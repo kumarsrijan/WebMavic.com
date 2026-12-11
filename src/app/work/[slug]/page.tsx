@@ -56,7 +56,7 @@ export default function CaseStudyPage({ params }: Params) {
       </header>
 
       <ClipReveal className="container-x">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-media)] bg-[#E6E2D9]">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-media)] bg-[#E6E2D9]">
           <Media src={project.desktopImage} alt={`${project.name} on desktop`} fill priority sizes="100vw" className="object-cover object-top" />
         </div>
       </ClipReveal>

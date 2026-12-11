@@ -23,7 +23,7 @@ export function ReelVideo({ src, poster, label }: { src: string; poster: string;
     <>
       <video
         ref={ref}
-        className="h-full w-full object-cover"
+        className="h-full w-full bg-black object-contain"
         src={src}
         poster={poster}
         muted

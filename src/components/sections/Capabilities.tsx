@@ -118,7 +118,7 @@ export function Capabilities({ variant = "home" }: { variant?: "home" | "full" }
           className={`pointer-events-none fixed left-0 top-0 z-30 w-[280px] overflow-hidden rounded-[var(--radius-media)] shadow-2xl transition-[opacity,scale] duration-300 ${hovered ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}
         >
           {hovered && (
-            <div className="relative aspect-[4/3]">
+            <div className="relative aspect-[16/10]">
               <Media src={hovered.image} alt="" fill sizes="280px" className="object-cover" />
             </div>
           )}

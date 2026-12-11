@@ -49,7 +49,7 @@ export function WorkingWithUs() {
                   </div>
                 </div>
                 {p.image && (
-                  <div className="relative min-h-[240px] md:min-h-0">
+                  <div className="relative aspect-[16/10] w-full self-center overflow-hidden rounded-[var(--radius-media)]">
                     <Media src={p.image} alt="" fill sizes="(min-width: 768px) 36vw, 100vw" className="object-cover" />
                   </div>
                 )}

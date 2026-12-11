@@ -65,7 +65,7 @@ export function Phases() {
                 <h3 className="mt-4 text-[clamp(44px,min(6vw,11svh),104px)] font-medium leading-[0.9] tracking-[-0.04em]">{p.title}</h3>
                 <p className="mt-6 max-w-[38ch] text-[clamp(16px,1.3vw,20px)] leading-relaxed text-white/70">{p.text}</p>
               </div>
-              <div className="relative col-span-12 aspect-[4/3] overflow-hidden rounded-[var(--radius-media)] md:col-span-6 md:col-start-7 md:aspect-auto md:h-[min(46svh,560px)]">
+              <div className="relative col-span-12 aspect-[16/10] overflow-hidden rounded-[var(--radius-media)] md:col-span-6 md:col-start-7">
                 <Media src={p.image} alt={`${p.title} phase`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
               </div>
             </li>

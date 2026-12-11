@@ -16,7 +16,7 @@ export function Team({ id }: { id?: string }) {
       <ul className="grid grid-cols-2 gap-[var(--gutter)] lg:grid-cols-4">
         {team.map((m) => (
           <li key={m.name}>
-            <figure tabIndex={0} className="group relative aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] bg-[#E6E2D9]">
+            <figure tabIndex={0} className="group relative aspect-square overflow-hidden rounded-[var(--radius-media)] bg-[#E6E2D9]">
               <Image
                 src={m.avatar}
                 alt={`${m.name}, ${m.role}`}

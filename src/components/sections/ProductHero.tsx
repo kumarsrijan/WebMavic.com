@@ -31,7 +31,7 @@ export function ProductHero({ product }: { product: Product }) {
             </Button>
           </div>
         </div>
-        <ClipReveal className="relative mt-16 aspect-[16/9] overflow-hidden rounded-[var(--radius-media)] border border-line">
+        <ClipReveal className="relative mt-16 aspect-[16/10] overflow-hidden rounded-[var(--radius-media)] border border-line">
           <Media src={product.screenshot} alt={product.screenshotAlt} fill priority sizes="100vw" className="object-cover object-left-top" />
         </ClipReveal>
       </div>

@@ -8,7 +8,7 @@ export function WorkCard({ project, size = "lg" }: { project: Project; size?: "l
   return (
     <article className="group">
       <Link href={`/work/${project.slug}`} data-cursor="view" className="block" tabIndex={-1} aria-hidden>
-        <div className={`relative overflow-hidden rounded-[var(--radius-media)] bg-[#E6E2D9] ${size === "lg" ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
+        <div className={`relative overflow-hidden rounded-[var(--radius-media)] bg-[#E6E2D9] ${size === "lg" ? "aspect-[16/10]" : "aspect-[16/10]"}`}>
           <Media
             src={project.desktopImage}
             alt={`${project.name} on desktop`}

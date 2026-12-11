@@ -77,7 +77,7 @@ export function SolutionsStack({ showHeading = true }: { showHeading?: boolean }
                     </Link>
                   </div>
                 </div>
-                <div className="relative col-span-12 hidden aspect-[4/3] overflow-hidden rounded-[10px] md:col-span-4 md:col-start-9 md:block">
+                <div className="relative col-span-12 hidden aspect-[16/10] overflow-hidden rounded-[10px] md:col-span-4 md:col-start-9 md:block">
                   <Media src={c.image} alt="" fill sizes="30vw" className="object-cover" />
                 </div>
               </div>

@@ -55,7 +55,7 @@ export function HeroToReel() {
         if (picture)
           gsap.fromTo(
             picture,
-            { scale: 1.3 },
+            { scale: 1 },
             { scale: 1, ease: "power2.out", scrollTrigger: scroll },
           );
       },
