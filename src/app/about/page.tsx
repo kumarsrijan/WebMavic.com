@@ -9,7 +9,7 @@ import { Phases } from "@/components/sections/Phases";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "WebMavic is a studio of engineers and designers from BIT Mesra, based in Ranchi and working globally.",
+  description: "WebMavic is a studio of engineers and designers, based in Ranchi and working globally.",
 };
 
 export default function AboutPage() {

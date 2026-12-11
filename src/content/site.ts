@@ -33,7 +33,7 @@ export const site = {
   system: "WEBMAVIC / SYSTEM V2.0",
   /** Year founded. Leave undefined until confirmed; the EST. label hides itself. */
   established: undefined as number | undefined,
-  credential: "Built by BIT Mesra engineers",
+  credential: "Built by engineers",
   socials: [] as Social[],
 };
 
@@ -45,7 +45,7 @@ export const nav: NavItem[] = [
 ];
 
 export const hero = {
-  eyebrow: "ENGINEERING STUDIO — BY BIT MESRA ENGINEERS",
+  eyebrow: "ENGINEERING STUDIO — BUILT BY ENGINEERS",
   title: "Engineered for growth.",
   /** Hero word roll (desktop): the headline's last word cycles through these and ends on the last one. */
   titleLead: "Engineered for",
@@ -536,7 +536,7 @@ export const about = {
   lead: "We are Team WebMavic — young, enthusiastic engineers and designers, working globally.",
   text: "We help entrepreneurs get more sales and clients from their website, so they can focus on growing the business and leave the tech and the hassle to us.",
   origin:
-    "We come from an engineering background at BIT Mesra. That gives us a strong work ethic and the habit of putting in the extra hours to beat the benchmark, not just meet it.",
+    "We come from an engineering background. That gives us a strong work ethic and the habit of putting in the extra hours to beat the benchmark, not just meet it.",
   approach:
     "We favour the technologies of our time — on purpose. It keeps what we build current, secure and easy to grow for years.",
 };

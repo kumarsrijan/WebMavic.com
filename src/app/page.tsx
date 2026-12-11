@@ -16,7 +16,7 @@ import { FinalCta } from "@/components/sections/FinalCta";
 export const metadata: Metadata = {
   title: { absolute: "WebMavic — An engineering studio that builds its own products, and yours" },
   description:
-    "Websites, apps and software for ambitious businesses — designed, built and shipped by engineers from BIT Mesra. Makers of EdMavic and CDC Platform.",
+    "Websites, apps and software for ambitious businesses — designed, built and shipped by engineers. Makers of EdMavic and CDC Platform.",
 };
 
 export default function HomePage() {
