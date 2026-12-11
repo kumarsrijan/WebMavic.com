@@ -30,3 +30,5 @@ pnpm-lock.yaml
 .vercel
 .playwright-mcp/
 .superpowers/
+
+.next-dev
