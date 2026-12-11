@@ -11,7 +11,7 @@ export function Showreel() {
   return (
     <section aria-label="Showreel" style={{ background: "#000" }} className="theme-dark pb-24">
       <div data-reel-grow className="reel-card relative overflow-hidden">
-        <div data-cursor="play" className="relative aspect-[16/9] w-full bg-[#E6E2D9]">
+        <div data-cursor="reel" className="relative aspect-[16/9] w-full bg-[#E6E2D9]">
           {showreel.video ? (
             <ReelVideo src={showreel.video} poster={showreel.poster} label={showreel.label} />
           ) : (

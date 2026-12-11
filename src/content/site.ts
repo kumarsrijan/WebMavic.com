@@ -25,8 +25,8 @@ export const site = {
   description:
     "WebMavic is an engineering-led digital studio from Ranchi, India. We design and build websites, apps and software — and we ship our own products, EdMavic and CDC Platform.",
   email: "srijan@webmavic.com",
-  whatsapp: "+917979772017",
-  whatsappDisplay: "+91 79797 72017",
+  whatsapp: "+917492929268",
+  whatsappDisplay: "+91 74929 29268",
   location: "Ranchi, India — working globally",
   coords: "RANCHI 23.34° N",
   system: "WEBMAVIC / SYSTEM V2.0",
@@ -551,7 +551,6 @@ export const finalCta = {
 
 export const budgets = ["Under ₹1L / $1.2k", "₹1–3L / $1.2–3.6k", "₹3–8L / $3.6–10k", "₹8L+ / $10k+", "Not sure yet"];
 
-export const foundVia = ["Google", "Referral", "LinkedIn", "Instagram", "AI assistant", "Other"];
 
 export const faqs: Faq[] = [
   {

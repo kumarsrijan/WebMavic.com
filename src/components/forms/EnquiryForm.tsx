@@ -1,11 +1,11 @@
 "use client";
 import Turnstile from "react-turnstile";
 import { useRef, useState } from "react";
-import { budgets, foundVia, site } from "@/content/site";
+import { budgets, site } from "@/content/site";
 import { validateEnquiry, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
 import { turnstileSiteKey, useEmailSend } from "./useEmailSend";
 
-type Extra = "budget" | "foundVia" | "institution";
+type Extra = "budget" | "institution";
 
 type Props = {
   source: Enquiry["source"];
@@ -14,9 +14,9 @@ type Props = {
   tone?: "light" | "dark";
 };
 
-const EMPTY = { name: "", email: "", phone: "", budget: "", details: "", foundVia: "", institution: "" };
+const EMPTY = { name: "", email: "", phone: "", budget: "", details: "", institution: "" };
 
-export function EnquiryForm({ source, fields = ["budget", "foundVia"], submitLabel = "Send enquiry", tone = "light" }: Props) {
+export function EnquiryForm({ source, fields = ["budget"], submitLabel = "Send enquiry", tone = "light" }: Props) {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [captchaMissing, setCaptchaMissing] = useState(false);
@@ -36,7 +36,6 @@ export function EnquiryForm({ source, fields = ["budget", "foundVia"], submitLab
       phone: values.phone || undefined,
       budget: values.budget || undefined,
       details: values.details,
-      foundVia: values.foundVia || undefined,
       institution: values.institution || undefined,
       source,
     };
@@ -94,16 +93,6 @@ export function EnquiryForm({ source, fields = ["budget", "foundVia"], submitLab
       <Field id={`${formId}-details`} label="Project details" error={errors.details} className="col-span-2">
         <textarea id={`${formId}-details`} name="details" rows={4} value={values.details} onChange={set("details")} className={`${field} resize-y`} {...errProps(`${formId}-details`, errors.details)} />
       </Field>
-      {fields.includes("foundVia") && (
-        <Field id={`${formId}-foundVia`} label="How did you find us?" className="col-span-2 sm:col-span-1">
-          <select id={`${formId}-foundVia`} name="foundVia" value={values.foundVia} onChange={set("foundVia")} className={`${field} [&>option]:text-ink`}>
-            <option value="">Select one</option>
-            {foundVia.map((f) => (
-              <option key={f}>{f}</option>
-            ))}
-          </select>
-        </Field>
-      )}
 
       {siteKey && (
         <div className="col-span-2">

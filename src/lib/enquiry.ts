@@ -4,7 +4,6 @@ export type Enquiry = {
   phone?: string;
   budget?: string;
   details: string;
-  foundVia?: string;
   source: "contact" | "demo-edmavic" | "demo-cdc";
   institution?: string;
 };
@@ -28,7 +27,6 @@ export function composeEnquiryMessage(e: Enquiry): string {
     ["Source", e.source],
     ["Institution", e.institution],
     ["Budget", e.budget],
-    ["Found us via", e.foundVia],
   ];
   const meta = lines.filter(([, v]) => v?.trim()).map(([k, v]) => `${k}: ${v!.trim()}`);
   return [...meta, "", e.details.trim()].join("\n");

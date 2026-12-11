@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { useMotionPrefs } from "@/hooks/useMotionPrefs";
 
-type Mode = "default" | "hover" | "view" | "play";
-const LABEL: Record<Mode, string> = { default: "", hover: "", view: "View", play: "Play reel" };
+type Mode = "default" | "hover" | "view";
+const LABEL: Record<Mode, string> = { default: "", hover: "", view: "View" };
 
 /** Dot cursor that grows over links/media. Hidden on touch devices. */
 export function Cursor() {
@@ -23,7 +23,7 @@ export function Cursor() {
       setVisible(true);
       const t = e.target as Element | null;
       const custom = t?.closest?.("[data-cursor]")?.getAttribute("data-cursor");
-      if (custom === "view" || custom === "play") setMode(custom);
+      if (custom === "view") setMode(custom);
       else setMode(t?.closest?.("a, button, [role=button], input, select, textarea, label") ? "hover" : "default");
     };
     const leave = () => setVisible(false);
