@@ -16,14 +16,10 @@ describe("Phases", () => {
 });
 
 describe("Stats", () => {
-  it("tags placeholder stats and leaves real ones untagged", () => {
+  it("shows every stat and no placeholder chips", () => {
     render(<Stats />);
-    for (const s of stats) {
-      const item = screen.getByText(s.label).closest("li")!;
-      const chip = within(item).queryByText(/placeholder/i);
-      if (s.placeholder) expect(chip).not.toBeNull();
-      else expect(chip).toBeNull();
-    }
+    for (const s of stats) expect(screen.getByText(s.label)).toBeInTheDocument();
+    expect(screen.queryByText(/placeholder/i)).toBeNull();
   });
 });
 

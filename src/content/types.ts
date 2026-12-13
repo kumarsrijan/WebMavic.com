@@ -39,7 +39,7 @@ export type Product = {
   screenshotAlt: string;
 };
 
-export type Stat = { value: number; suffix?: string; label: string; placeholder: boolean };
+export type Stat = { value: number; suffix?: string; label: string };
 
 export type Phase = { n: "01" | "02" | "03" | "04"; title: string; text: string; image: string };
 

@@ -59,11 +59,11 @@ describe("validateEnquiry", () => {
 });
 
 describe("composeEnquiryMessage", () => {
-  it("includes a budget line when given", () => {
-    expect(composeEnquiryMessage({ ...valid, budget: "₹1–3L" })).toContain("Budget: ₹1–3L");
+  it("includes the service line when given", () => {
+    expect(composeEnquiryMessage({ ...valid, service: "Websites & commerce" })).toContain("Interested in: Websites & commerce");
   });
-  it("omits the budget line when absent", () => {
-    expect(composeEnquiryMessage(valid)).not.toContain("Budget:");
+  it("omits the service line when absent", () => {
+    expect(composeEnquiryMessage(valid)).not.toContain("Interested in:");
   });
   it("keeps the project details", () => {
     expect(composeEnquiryMessage(valid)).toContain(valid.details);

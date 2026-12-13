@@ -42,14 +42,20 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("EnquiryForm without email keys", () => {
-  it("says the form is not configured and never claims success", async () => {
+  it("hands the enquiry to WhatsApp and never claims it was emailed", async () => {
     for (const k of Object.keys(ENV)) vi.stubEnv(k, "");
+    const open = vi.fn();
+    vi.stubGlobal("open", open);
     render(<EnquiryForm source="contact" />);
     await fillValid();
     await userEvent.click(screen.getByRole("button", { name: /send/i }));
-    expect(screen.getByRole("alert")).toHaveTextContent("srijan@webmavic.com");
+    expect(open).toHaveBeenCalledOnce();
+    expect(open.mock.calls[0][0]).toContain("https://wa.me/917492929268?text=");
+    expect(decodeURIComponent(open.mock.calls[0][0])).toContain("We need a new website for our clinic.");
+    expect(screen.getByRole("status")).toHaveTextContent(/WhatsApp/);
     expect(screen.queryByText(/thanks/i)).toBeNull();
     expect(calls).toHaveLength(0);
+    vi.unstubAllGlobals();
   });
 });
 
@@ -92,5 +98,18 @@ describe("EnquiryForm with email keys", () => {
     await userEvent.click(screen.getByRole("button", { name: /send/i }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/couldn.t send/i);
     expect(screen.getByLabelText(/^name/i)).toHaveValue("Asha");
+  });
+});
+
+describe("EnquiryForm service dropdown", () => {
+  it("is a themed listbox, offers services and no budget or rupee options", async () => {
+    render(<EnquiryForm source="contact" />);
+    expect(screen.queryByText(/budget|₹/i)).toBeNull();
+    await userEvent.click(screen.getByRole("combobox"));
+    const options = screen.getAllByRole("option");
+    expect(options.length).toBeGreaterThan(3);
+    await userEvent.click(options[2]);
+    expect(screen.getByRole("combobox")).toHaveTextContent(options[2].textContent!.replace("✓", ""));
+    expect(screen.queryByRole("listbox")).toBeNull();
   });
 });

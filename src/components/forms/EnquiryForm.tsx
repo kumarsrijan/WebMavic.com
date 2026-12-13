@@ -1,11 +1,12 @@
 "use client";
 import Turnstile from "react-turnstile";
 import { useRef, useState } from "react";
-import { budgets, site } from "@/content/site";
+import { services, site } from "@/content/site";
 import { validateEnquiry, type Enquiry, type EnquiryErrors } from "@/lib/enquiry";
+import { Select } from "./Select";
 import { turnstileSiteKey, useEmailSend } from "./useEmailSend";
 
-type Extra = "budget" | "institution";
+type Extra = "service" | "institution";
 
 type Props = {
   source: Enquiry["source"];
@@ -14,9 +15,9 @@ type Props = {
   tone?: "light" | "dark";
 };
 
-const EMPTY = { name: "", email: "", phone: "", budget: "", details: "", institution: "" };
+const EMPTY = { name: "", email: "", phone: "", service: "", details: "", institution: "" };
 
-export function EnquiryForm({ source, fields = ["budget"], submitLabel = "Send enquiry", tone = "light" }: Props) {
+export function EnquiryForm({ source, fields = ["service"], submitLabel = "Send enquiry", tone = "light" }: Props) {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [captchaMissing, setCaptchaMissing] = useState(false);
@@ -25,7 +26,7 @@ export function EnquiryForm({ source, fields = ["budget"], submitLabel = "Send e
   const siteKey = turnstileSiteKey();
   const formId = `enquiry-${source}`;
 
-  const set = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+  const set = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setValues((v) => ({ ...v, [k]: e.target.value }));
 
   async function onSubmit(e: React.FormEvent) {
@@ -34,7 +35,7 @@ export function EnquiryForm({ source, fields = ["budget"], submitLabel = "Send e
       name: values.name,
       email: values.email,
       phone: values.phone || undefined,
-      budget: values.budget || undefined,
+      service: values.service || undefined,
       details: values.details,
       institution: values.institution || undefined,
       source,
@@ -51,6 +52,15 @@ export function EnquiryForm({ source, fields = ["budget"], submitLabel = "Send e
     }
     setCaptchaMissing(false);
     await send(enquiry, token.current);
+  }
+
+  if (status === "whatsapp") {
+    return (
+      <div role="status" className="rounded-[var(--radius-media)] border border-line p-8">
+        <p className="text-[clamp(28px,3vw,44px)] font-medium tracking-[-0.03em]">One last step.</p>
+        <p className="mt-3 opacity-70">WhatsApp should have opened with your message ready. Press send there and it reaches us directly. Nothing opened? Message {site.whatsappDisplay} on WhatsApp.</p>
+      </div>
+    );
   }
 
   if (status === "sent") {
@@ -80,14 +90,9 @@ export function EnquiryForm({ source, fields = ["budget"], submitLabel = "Send e
           <input id={`${formId}-institution`} name="institution" autoComplete="organization" value={values.institution} onChange={set("institution")} className={field} />
         </Field>
       )}
-      {fields.includes("budget") && (
-        <Field id={`${formId}-budget`} label="Budget" className="col-span-2 sm:col-span-1">
-          <select id={`${formId}-budget`} name="budget" value={values.budget} onChange={set("budget")} className={`${field} [&>option]:text-ink`}>
-            <option value="">Select a range</option>
-            {budgets.map((b) => (
-              <option key={b}>{b}</option>
-            ))}
-          </select>
+      {fields.includes("service") && (
+        <Field id={`${formId}-service`} label="What do you need?" className="col-span-2 sm:col-span-1">
+          <Select id={`${formId}-service`} name="service" label="What do you need?" options={services} value={values.service} onChange={(v) => setValues((x) => ({ ...x, service: v }))} placeholder="Choose a service" />
         </Field>
       )}
       <Field id={`${formId}-details`} label="Project details" error={errors.details} className="col-span-2">
@@ -113,13 +118,11 @@ export function EnquiryForm({ source, fields = ["budget"], submitLabel = "Send e
         </button>
       </div>
 
-      {(status === "unconfigured" || status === "error" || captchaMissing) && (
+      {(status === "error" || captchaMissing) && (
         <p role="alert" className="col-span-2 rounded-md border border-current/30 p-4 text-sm">
           {captchaMissing
             ? "Please complete the security check above."
-            : status === "unconfigured"
-              ? `The form isn't configured yet. Email us at ${site.email} instead.`
-              : `We couldn't send your message. Please try again or email ${site.email}.`}
+            : `We couldn't send your message. Please try again or WhatsApp us on ${site.whatsappDisplay}.`}
         </p>
       )}
     </form>

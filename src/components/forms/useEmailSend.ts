@@ -1,9 +1,10 @@
 "use client";
 import emailjs from "@emailjs/browser";
 import { useCallback, useRef, useState } from "react";
-import { toTemplateParams, type Enquiry } from "@/lib/enquiry";
+import { site } from "@/content/site";
+import { toTemplateParams, whatsappEnquiryUrl, type Enquiry } from "@/lib/enquiry";
 
-export type SendStatus = "idle" | "sending" | "sent" | "error" | "unconfigured";
+export type SendStatus = "idle" | "sending" | "sent" | "error" | "whatsapp";
 
 // Read at call time; Next inlines NEXT_PUBLIC_* values at build.
 function emailConfig() {
@@ -26,7 +27,9 @@ export function useEmailSend() {
     if (inFlight.current) return; // no double submit
     const cfg = emailConfig();
     if (!cfg) {
-      setStatus("unconfigured");
+      // No email service keys in this build: hand the enquiry to WhatsApp, prefilled, so it still reaches us.
+      window.open(whatsappEnquiryUrl(site.whatsapp, enquiry), "_blank", "noopener");
+      setStatus("whatsapp");
       return;
     }
     inFlight.current = true;

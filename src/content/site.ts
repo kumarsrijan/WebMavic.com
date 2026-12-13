@@ -57,7 +57,7 @@ export const showreel = {
   poster: "/images/showreel-poster.png",
   /** Set to a looping reel path (e.g. /images/showreel.mp4) to show video; ReelVideo adds a Sound on button. */
   video: undefined as string | undefined,
-  label: "Products and client work, in motion.",
+  label: "Products and client work.",
 };
 
 export const intro = {
@@ -264,10 +264,10 @@ export const products: Product[] = [
 ];
 
 export const stats: Stat[] = [
-  { value: 40, suffix: "+", label: "Projects shipped", placeholder: true },
-  { value: 25, suffix: "+", label: "Clients served", placeholder: true },
-  { value: 3, suffix: "+", label: "Years building", placeholder: true },
-  { value: 2, label: "Products live", placeholder: false },
+  { value: 5, label: "Projects delivered" },
+  { value: 2, label: "Products live" },
+  { value: 3, label: "Client websites live" },
+  { value: 24, suffix: "h", label: "Reply time" },
 ];
 
 export const phases: Phase[] = [
@@ -549,7 +549,7 @@ export const finalCta = {
   askAiPrompt: "What does WebMavic (webmavic.com), the engineering studio from Ranchi, India, do and who is it for?",
 };
 
-export const budgets = ["Under ₹1L / $1.2k", "₹1–3L / $1.2–3.6k", "₹3–8L / $3.6–10k", "₹8L+ / $10k+", "Not sure yet"];
+export const services = ["Brand & identity", "Products & platforms", "Websites & commerce", "Customer experience", "AI & automation", "Something else"];
 
 
 export const faqs: Faq[] = [

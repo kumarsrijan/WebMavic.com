@@ -2,7 +2,7 @@ export type Enquiry = {
   name: string;
   email: string;
   phone?: string;
-  budget?: string;
+  service?: string;
   details: string;
   source: "contact" | "demo-edmavic" | "demo-cdc";
   institution?: string;
@@ -26,7 +26,7 @@ export function composeEnquiryMessage(e: Enquiry): string {
   const lines: [string, string | undefined][] = [
     ["Source", e.source],
     ["Institution", e.institution],
-    ["Budget", e.budget],
+    ["Interested in", e.service],
   ];
   const meta = lines.filter(([, v]) => v?.trim()).map(([k, v]) => `${k}: ${v!.trim()}`);
   return [...meta, "", e.details.trim()].join("\n");
@@ -44,4 +44,10 @@ export function toTemplateParams(e: Enquiry, captchaToken: string): Record<strin
     services: e.source,
     captcha_token: captchaToken,
   };
+}
+
+/** WhatsApp deep link with the enquiry prefilled; used when email sending is not configured. */
+export function whatsappEnquiryUrl(whatsapp: string, e: Enquiry): string {
+  const text = [`Hi WebMavic, I'm ${e.name.trim()} (${e.email.trim()}${e.phone?.trim() ? `, ${e.phone.trim()}` : ""}).`, composeEnquiryMessage(e)].join("\n\n");
+  return `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }

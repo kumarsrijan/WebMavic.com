@@ -9,7 +9,7 @@ import { ReelVideo } from "./ReelVideo";
  */
 export function Showreel() {
   return (
-    <section aria-label="Showreel" style={{ background: "#000" }} className="theme-dark pb-24">
+    <section aria-label="Selected work" style={{ background: "#000" }} className="theme-dark pb-24">
       <div data-reel-grow className="reel-card relative overflow-hidden">
         <div data-cursor="reel" className="relative aspect-[16/9] w-full bg-[#E6E2D9]">
           {showreel.video ? (
@@ -20,7 +20,7 @@ export function Showreel() {
         </div>
       </div>
       <div className="container-x mt-4 flex justify-between">
-        <SystemLabel>Reel — {new Date().getFullYear()}</SystemLabel>
+        <SystemLabel>Selected work — {new Date().getFullYear()}</SystemLabel>
         <SystemLabel>{showreel.label}</SystemLabel>
       </div>
     </section>
