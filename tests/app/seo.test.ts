@@ -14,7 +14,7 @@ import * as cdc from "@/app/products/cdc/page";
 import { generateMetadata } from "@/app/work/[slug]/page";
 import { metadata as rootMetadata } from "@/app/layout";
 
-const BASE = "https://webmavic.com";
+const BASE = "https://webmavic.in";
 
 describe("sitemap", () => {
   const urls = sitemap().map((e) => e.url);

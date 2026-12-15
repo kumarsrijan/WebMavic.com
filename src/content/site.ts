@@ -20,7 +20,7 @@ import type {
 
 export const site = {
   name: "WebMavic",
-  url: "https://webmavic.com",
+  url: "https://webmavic.in",
   tagline: "An engineering studio that builds its own products — and builds yours.",
   description:
     "WebMavic is an engineering-led digital studio from Ranchi, India. We design and build websites, apps and software — and we ship our own products, EdMavic and CDC Platform.",
@@ -39,6 +39,7 @@ export const nav: NavItem[] = [
   { label: "Work", href: "/work" },
   { label: "Products", href: "/#products" },
   { label: "Solutions", href: "/solutions" },
+  { label: "Pricing", href: "/#pricing" },
   { label: "About", href: "/about" },
 ];
 
@@ -546,10 +547,10 @@ export const about = {
 export const finalCta = {
   title: "Let's build.",
   text: "Tell us what you're making. We reply within 24 hours.",
-  askAiPrompt: "What does WebMavic (webmavic.com), the engineering studio from Ranchi, India, do and who is it for?",
+  askAiPrompt: "What does WebMavic (webmavic.in), the engineering studio from Ranchi, India, do and who is it for?",
 };
 
-export const services = ["Brand & identity", "Products & platforms", "Websites & commerce", "Customer experience", "AI & automation", "Something else"];
+export const services = ["Static website — ₹999/month offer", "Brand & identity", "Products & platforms", "Websites & commerce", "Customer experience", "AI & automation", "Something else"];
 
 
 export const faqs: Faq[] = [
@@ -586,3 +587,33 @@ export const faqs: Faq[] = [
     a: "Yes. Every transaction comes with a proper GST invoice for your records and compliance.",
   },
 ];
+
+/** Pricing for webmavic.in. All amounts are in Indian rupees (INR). */
+export const pricing = {
+  eyebrow: "Pricing, in ₹",
+  title: "Simple pricing.",
+  offer: {
+    badge: "Special offer",
+    name: "Static website",
+    amount: 999,
+    period: "month",
+    text: "A fast, good-looking website for your business, designed and built by engineers, for one flat monthly price.",
+    includes: [
+      "Designed and built by our engineers",
+      "Fast, mobile-friendly pages",
+      "Hosting on Cloudflare included",
+      "Contact form and WhatsApp button",
+      "Basic on-page SEO",
+      "Updates and support while you subscribe",
+    ],
+    condition: "You must own your domain.",
+    conditionText: "Register it yourself with any registrar (you keep full control and pay the renewal). We connect it to your site.",
+    cta: { label: "Get this offer", href: "/contact" },
+  },
+  custom: {
+    name: "Custom builds",
+    price: "Quoted in ₹",
+    text: "Web apps, platforms, brand systems and AI work. Tell us what you need and we'll send a clear fixed quote in rupees after a short call.",
+    cta: { label: "Talk to us", href: "/contact" },
+  },
+};

@@ -1,5 +1,5 @@
 export type Social = { label: string; href: string };
-export type NavItem = { label: "Work" | "Products" | "Solutions" | "Services" | "About"; href: string };
+export type NavItem = { label: "Work" | "Products" | "Solutions" | "Services" | "Pricing" | "About"; href: string };
 export type Cta = { label: string; href: string };
 
 export type ProjectCategory = "Web" | "App" | "Brand" | "Product";

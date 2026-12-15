@@ -9,6 +9,7 @@ import { Products } from "@/components/sections/Products";
 import { Stats } from "@/components/sections/Stats";
 import { Phases } from "@/components/sections/Phases";
 import { SolutionsStack } from "@/components/sections/SolutionsStack";
+import { Pricing } from "@/components/sections/Pricing";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FinalCta } from "@/components/sections/FinalCta";
 
@@ -31,6 +32,7 @@ export default function HomePage() {
       <Stats />
       <Phases />
       <SolutionsStack />
+      <Pricing />
       <Testimonials />
       <FinalCta />
     </>
