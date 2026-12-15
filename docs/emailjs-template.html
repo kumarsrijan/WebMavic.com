@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New enquiry from {{name}}</title>
+</head>
+<body style="margin:0;padding:24px;background:#f3f1ec;font-family:Arial,Helvetica,sans-serif;color:#111;">
+  <div style="max-width:600px;margin:auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.08);">
+
+    <div style="background:#0a0a0b;padding:22px 28px;">
+      <span style="color:#28e68c;font-size:12px;letter-spacing:.14em;text-transform:uppercase;">WebMavic</span>
+      <h2 style="margin:6px 0 0;color:#ece8df;font-size:24px;font-weight:600;">New enquiry from {{name}}</h2>
+    </div>
+
+    <div style="padding:26px 28px;">
+      <p style="margin:0 0 18px;color:#555;line-height:1.6;">Hi Srijan, someone just filled in the form on webmavic.com.</p>
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-left:4px solid #28e68c;background:#f9f9f9;border-radius:6px;">
+        <tr><td style="padding:12px 16px;border-bottom:1px solid #e6e6e6;font-size:15px;"><strong>Name:</strong> {{name}}</td></tr>
+        <tr><td style="padding:12px 16px;border-bottom:1px solid #e6e6e6;font-size:15px;"><strong>Email:</strong> <a href="mailto:{{email}}" style="color:#007a4a;">{{email}}</a></td></tr>
+        <tr><td style="padding:12px 16px;border-bottom:1px solid #e6e6e6;font-size:15px;"><strong>Phone / WhatsApp:</strong> {{phone}}</td></tr>
+        <tr><td style="padding:12px 16px;font-size:15px;"><strong>Came from:</strong> {{services}}</td></tr>
+      </table>
+
+      <h3 style="margin:26px 0 8px;font-size:15px;color:#333;">Enquiry</h3>
+      <div style="white-space:pre-wrap;background:#f9f9f9;border-radius:6px;padding:16px;font-size:15px;line-height:1.65;color:#222;">{{message}}</div>
+
+      <p style="margin:26px 0 0;">
+        <a href="mailto:{{email}}?subject=Re:%20Your%20enquiry%20to%20WebMavic" style="display:inline-block;background:#0a0a0b;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:999px;font-size:14px;">Reply to {{name}}</a>
+      </p>
+      <p style="margin:18px 0 0;color:#888;font-size:13px;line-height:1.5;">Promise on the site: we reply within 24 hours.</p>
+    </div>
+
+    <div style="padding:16px 28px;background:#fafafa;text-align:center;font-size:12px;color:#999;">
+      &copy; 2026 WebMavic. Sent from the contact form on webmavic.com.
+    </div>
+  </div>
+</body>
+</html>
