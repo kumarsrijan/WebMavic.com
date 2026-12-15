@@ -22,6 +22,8 @@ export function EnquiryForm({ source, fields = ["service"], submitLabel = "Send 
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [captchaMissing, setCaptchaMissing] = useState(false);
   const token = useRef<string>("");
+  const waiting = useRef<(() => void) | null>(null);
+  const [verifying, setVerifying] = useState(false);
   const { status, send } = useEmailSend();
   const siteKey = turnstileSiteKey();
   const formId = `enquiry-${source}`;
@@ -47,8 +49,22 @@ export function EnquiryForm({ source, fields = ["service"], submitLabel = "Send 
       return;
     }
     if (siteKey && !token.current) {
-      setCaptchaMissing(true);
-      return;
+      // The check is still running: wait for it (up to 25 s) instead of asking the visitor to retry.
+      setCaptchaMissing(false);
+      setVerifying(true);
+      await new Promise<void>((resolve) => {
+        const timer = setTimeout(resolve, 25000);
+        waiting.current = () => {
+          clearTimeout(timer);
+          resolve();
+        };
+      });
+      waiting.current = null;
+      setVerifying(false);
+      if (!token.current) {
+        setCaptchaMissing(true);
+        return;
+      }
     }
     setCaptchaMissing(false);
     await send(enquiry, token.current);
@@ -101,7 +117,16 @@ export function EnquiryForm({ source, fields = ["service"], submitLabel = "Send 
 
       {siteKey && (
         <div className="col-span-2">
-          <Turnstile sitekey={siteKey} theme={tone} onVerify={(t: string) => (token.current = t)} onExpire={() => (token.current = "")} />
+          <Turnstile
+            sitekey={siteKey}
+            theme={tone}
+            appearance="interaction-only"
+            onVerify={(t: string) => {
+              token.current = t;
+              waiting.current?.();
+            }}
+            onExpire={() => (token.current = "")}
+          />
         </div>
       )}
 
@@ -111,17 +136,17 @@ export function EnquiryForm({ source, fields = ["service"], submitLabel = "Send 
         </p>
         <button
           type="submit"
-          disabled={status === "sending"}
+          disabled={status === "sending" || verifying}
           className={`inline-flex min-h-12 items-center rounded-full px-7 text-[15px] font-medium transition-[color,background-color,scale] duration-200 ease-snappy active:scale-[0.97] disabled:opacity-60 ${tone === "dark" ? "bg-white text-ink hover:bg-accent hover:text-ink" : "bg-ink text-bg hover:bg-accent hover:text-ink"}`}
         >
-          {status === "sending" ? "Sending…" : submitLabel}
+          {verifying ? "Verifying…" : status === "sending" ? "Sending…" : submitLabel}
         </button>
       </div>
 
       {(status === "error" || captchaMissing) && (
         <p role="alert" className="col-span-2 rounded-md border border-current/30 p-4 text-sm">
           {captchaMissing
-            ? "Please complete the security check above."
+            ? "We couldn't complete the security check. Check your connection, reload the page and try again, or WhatsApp us."
             : `We couldn't send your message. Please try again or WhatsApp us on ${site.whatsappDisplay}.`}
         </p>
       )}

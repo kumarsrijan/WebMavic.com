@@ -44,6 +44,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${generalSans.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
+        {/* Opens the connection to the Turnstile (security check) host early, so the form check starts sooner. */}
+        <link rel="preconnect" href="https://challenges.cloudflare.com" />
+        <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
         <script dangerouslySetInnerHTML={{ __html: preloaderScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }} />
       </head>
