@@ -20,7 +20,8 @@ export function Pricing() {
               <span className="text-[clamp(64px,9vw,128px)] font-medium leading-none tracking-[-0.05em]">{inr(offer.amount)}</span>
               <span className="text-[clamp(18px,1.6vw,24px)] text-white/70">/ {offer.period}</span>
             </p>
-            <p className="mt-6 max-w-[48ch] text-white/75">{offer.text}</p>
+            <p className="label mt-4 text-accent">{offer.validTill}</p>
+            <p className="mt-4 max-w-[48ch] text-white/75">{offer.text}</p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {offer.includes.map((x) => (
                 <li key={x} className="flex gap-3 text-[16px]">

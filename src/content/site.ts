@@ -489,6 +489,17 @@ export const partnerships: Partnership[] = [
 
 export const testimonials: Testimonial[] = [
   {
+    author: "Mr. Abhay Kumar",
+    role: "Head, BIT Mesra RPTO",
+    avatar: "/images/testis-abhay.png",
+    quote:
+      "WebMavic built the website for our Remote Pilot Training Organisation and the tools we use to run it. They took the time to understand how our training works, and the result explains our drone courses clearly and makes applying simple. The team was responsive, kept to what they promised and was always easy to reach. We are happy to recommend WebMavic.",
+    reactions: [
+      { emoji: "🙌", label: "raised hands" },
+      { emoji: "💯", label: "hundred" },
+    ],
+  },
+  {
     author: "S Shrivastav",
     role: "Founder & CEO, Vista Drone UAV LLC, Abu Dhabi (UAE)",
     avatar: "/images/testis3.jpg",
@@ -519,17 +530,6 @@ export const testimonials: Testimonial[] = [
     reactions: [
       { emoji: "❤️", label: "heart" },
       { emoji: "👏", label: "clap" },
-    ],
-  },
-  {
-    author: "Mr. Abhay Kumar",
-    role: "Head, BIT Mesra RPTO",
-    avatar: "/images/testis-abhay.png",
-    quote:
-      "WebMavic built the website for our Remote Pilot Training Organisation and the tools we use to run it. They took the time to understand how our training works, and the result explains our drone courses clearly and makes applying simple. The team was responsive, kept to what they promised and was always easy to reach. We are happy to recommend WebMavic.",
-    reactions: [
-      { emoji: "🙌", label: "raised hands" },
-      { emoji: "💯", label: "hundred" },
     ],
   },
 ];
@@ -593,7 +593,8 @@ export const pricing = {
   eyebrow: "Pricing, in ₹",
   title: "Simple pricing.",
   offer: {
-    badge: "Special offer",
+    badge: "New Year offer",
+    validTill: "Valid till 15 January 2027",
     name: "Static website",
     amount: 999,
     period: "month",

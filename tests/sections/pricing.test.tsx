@@ -8,7 +8,11 @@ describe("Pricing (webmavic.in)", () => {
     render(<Pricing />);
     expect(screen.getByText("₹999")).toBeInTheDocument();
     expect(screen.getByText(/\/ month/)).toBeInTheDocument();
-    expect(screen.getByText(/special offer/i)).toBeInTheDocument();
+    expect(screen.getByText(/new year offer/i)).toBeInTheDocument();
+  });
+  it("shows the offer expiry date", () => {
+    render(<Pricing />);
+    expect(screen.getByText("Valid till 15 January 2027")).toBeInTheDocument();
   });
   it("states the client must own the domain", () => {
     render(<Pricing />);

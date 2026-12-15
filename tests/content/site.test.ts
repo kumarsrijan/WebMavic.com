@@ -45,7 +45,7 @@ describe("site content", () => {
   });
 
   it("carries the four client testimonials", () => {
-    expect(testimonials.map((t) => t.author)).toEqual(["S Shrivastav", "Abhinav", "Pranav Sharma", "Mr. Abhay Kumar"]);
+    expect(testimonials.map((t) => t.author)).toEqual(["Mr. Abhay Kumar", "S Shrivastav", "Abhinav", "Pranav Sharma"]);
   });
 
   it("only references images that exist under /images or /placeholder", () => {
